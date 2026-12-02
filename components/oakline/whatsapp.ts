@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from '../transition';
 import { BIENS } from '../biensData';
 
 /** Numéro WhatsApp de l'agence (+33 7 69 31 35 02). */
@@ -29,6 +30,8 @@ export const contextualMessage = (pathname: string): string => {
     return NOS_BIENS_MSG;
   }
   if (pathname.startsWith('/nos-biens')) return NOS_BIENS_MSG;
+  if (ACTIVITE_SUSPENDUE && (pathname.includes('estimation') || pathname.startsWith('/mandat')))
+    return 'Bonjour Mickaël, je vous contacte depuis votre site.';
   if (pathname.includes('estimation'))
     return 'Bonjour, je souhaiterais obtenir une estimation pour mon bien immobilier. Pouvez-vous m’accompagner ?';
   if (pathname.startsWith('/contact'))

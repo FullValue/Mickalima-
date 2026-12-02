@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE, TRANSITION_TEXTE } from './transition';
 import React from 'react';
 import { Star, ArrowDown, SearchCheck, Camera, Handshake } from 'lucide-react';
 import { SEO } from './SEO';
@@ -10,7 +11,7 @@ const ABOUT_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Mickaël Lima',
-  jobTitle: 'Agent immobilier indépendant',
+  jobTitle: 'Agent commercial immobilier',
   url: 'https://mickael-lima.immo/about/',
   telephone: '+33769313502',
   address: {
@@ -22,7 +23,7 @@ const ABOUT_SCHEMA = {
   },
   areaServed: 'Pays de Gex',
   description:
-    'Expert immobilier indépendant spécialisé dans le marché franco-suisse du Pays de Gex. Plus de 8 ans d’expérience.',
+    'Conseiller immobilier spécialisé dans le marché franco-suisse du Pays de Gex. Plus de 8 ans d’expérience.',
   knowsAbout: [
     'Immobilier Pays de Gex',
     'Marché frontalier franco-suisse',
@@ -61,8 +62,8 @@ const heading = 'font-serif text-3xl font-normal leading-[1.12] tracking-tight m
 export const About: React.FC = () => (
   <>
     <SEO
-      title="À propos : Mickaël Lima, agent immobilier indépendant"
-      description="Découvrez Mickaël Lima Dos Santos, expert immobilier avec plus de 8 ans d'expérience dans le Pays de Gex. Connaissance locale, stratégie de vente et accompagnement personnalisé."
+      title="À propos : Mickaël Lima, conseiller immobilier"
+      description="Découvrez Mickaël Lima Dos Santos, conseiller immobilier avec plus de 8 ans d'expérience dans le Pays de Gex. Connaissance locale, stratégie de vente et accompagnement personnalisé."
       canonical="/about"
       schema={ABOUT_SCHEMA}
     />
@@ -92,10 +93,10 @@ export const About: React.FC = () => (
           <div className="lg:sticky lg:top-28">
             <Reveal>
               <figure className="relative mx-auto max-w-md">
-                <img src={AGENT_PHOTO} alt="Mickaël Lima Dos Santos, expert immobilier indépendant" width="800" height="1000" loading="lazy" className="aspect-[4/5] w-full rounded-[24px] object-cover" />
+                <img src={AGENT_PHOTO} alt="Mickaël Lima Dos Santos, conseiller immobilier" width="800" height="1000" loading="lazy" className="aspect-[4/5] w-full rounded-[24px] object-cover" />
                 <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/25 bg-[#011d41]/50 p-5 text-white backdrop-blur-2xl">
                   <p className="font-serif text-2xl">Mickaël Lima Dos Santos</p>
-                  <p className="mt-1 text-xs text-white/75">Expert immobilier indépendant · Divonne-les-Bains</p>
+                  <p className="mt-1 text-xs text-white/75">Conseiller immobilier · Divonne-les-Bains</p>
                 </figcaption>
                 <a href="https://share.google/fvsAyaT6pI2059MZF" target="_blank" rel="noopener noreferrer" className="absolute -top-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white px-4 py-3 text-xs shadow-lg"><Star size={13} className="fill-[#011d41]" aria-hidden="true" />5,0 · {GOOGLE_REVIEWS_COUNT} avis Google</a>
               </figure>
@@ -105,14 +106,14 @@ export const About: React.FC = () => (
             <Reveal y={6}>
               <SectionLabel>Faisons connaissance</SectionLabel>
               <h2 className={`${heading} mt-7`}>Votre projet,<br /><span className="font-accent italic">mon engagement.</span></h2>
-              <p className="mt-7 text-xl leading-relaxed">Bonjour, je suis Mickaël Lima Dos Santos, expert immobilier indépendant, basé à Divonne-les-Bains, au cœur du Pays de Gex.</p>
+              <p className="mt-7 text-xl leading-relaxed">Bonjour, je suis Mickaël Lima Dos Santos, conseiller immobilier, basé à Divonne-les-Bains, au cœur du Pays de Gex.</p>
             </Reveal>
             <div className="mt-9 space-y-6 text-base leading-relaxed text-gray-500 md:text-lg">
               <Reveal y={6}><p>Depuis plus de 8 ans, j’accompagne les projets immobiliers du secteur : appartements, maisons, biens de prestige et locaux commerciaux. Ces années sur le terrain ont construit ma connaissance du marché local.</p></Reveal>
               <Reveal y={6}><p>Bilingue français-anglais, je travaille avec une clientèle française, suisse et internationale : frontaliers, expatriés et collaborateurs du CERN, de l’ONU et de l’OMS. Cette proximité m’aide à comprendre les attentes de chaque acquéreur.</p></Reveal>
               <Reveal y={6}><p>Mon ancrage à Divonne me permet de lire les micro-marchés commune par commune, de connaître les infrastructures locales et d’estimer votre bien au juste prix dès notre premier rendez-vous. Rémunéré uniquement à la commission, je partage votre objectif : une vente réussie.</p></Reveal>
             </div>
-            <Reveal y={6}><div className="mt-9 flex flex-wrap gap-4"><PillButton to="/estimation/">Estimer mon bien</PillButton><PillButton to="/contact/" variant="ghost">Me contacter</PillButton></div></Reveal>
+            <Reveal y={6}><div className="mt-9 flex flex-wrap gap-4">{!ACTIVITE_SUSPENDUE && <PillButton to="/estimation/">Estimer mon bien</PillButton>}<PillButton to="/contact/" variant="ghost">Me contacter</PillButton></div></Reveal>
           </div>
         </div>
       </section>
@@ -136,7 +137,7 @@ export const About: React.FC = () => (
           <Reveal y={6}>
             <div className="grid gap-7 lg:grid-cols-2 lg:items-end lg:gap-20">
               <div><SectionLabel>Un accompagnement complet</SectionLabel><h2 className={`${heading} mt-7`}>Les moyens d’une vente<br /><span className="font-accent italic">bien préparée.</span></h2></div>
-              <div><p className="max-w-lg leading-relaxed text-gray-500">De la première estimation à la remise des clés, les moyens d’une commercialisation soignée.</p><PillButton to="/mandat-exclusif/" className="mt-6">Découvrir le mandat exclusif</PillButton></div>
+              <div><p className="max-w-lg leading-relaxed text-gray-500">De la première estimation à la remise des clés, les moyens d’une commercialisation soignée.</p>{!ACTIVITE_SUSPENDUE && <PillButton to="/mandat-exclusif/" className="mt-6">Découvrir le mandat exclusif</PillButton>}</div>
             </div>
           </Reveal>
           <div className="mt-14 grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
@@ -148,7 +149,7 @@ export const About: React.FC = () => (
       <section className="relative overflow-hidden bg-[#011d41] py-24 md:py-32">
         <img src="/images/pool-cta-final.webp" alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <div aria-hidden="true" className="absolute inset-0 bg-[#011d41]/75" />
-        <div className="container relative mx-auto px-6 text-center text-white"><Reveal y={6}><SectionLabel tone="light">Parlons de votre projet</SectionLabel><h2 className={`${heading} mt-7`}>Tout commence<br /><span className="font-accent italic">par un échange.</span></h2><p className="mx-auto mt-6 max-w-lg leading-relaxed text-white/75">Une question, une estimation, un projet de vente ? Un premier échange confidentiel, sans engagement, avec une réponse annoncée sous 24 h.</p><div className="mt-9 flex flex-wrap justify-center gap-4"><PillButton to="/contact/" variant="light">Me contacter</PillButton><PillButton to="/estimation/" variant="light">Estimation offerte</PillButton></div></Reveal></div>
+        <div className="container relative mx-auto px-6 text-center text-white"><Reveal y={6}><SectionLabel tone="light">Parlons de votre projet</SectionLabel><h2 className={`${heading} mt-7`}>Tout commence<br /><span className="font-accent italic">par un échange.</span></h2><p className="mx-auto mt-6 max-w-lg leading-relaxed text-white/75">{ACTIVITE_SUSPENDUE ? TRANSITION_TEXTE : 'Une question, une estimation, un projet de vente ? Un premier échange confidentiel, sans engagement, avec une réponse annoncée sous 24 h.'}</p><div className="mt-9 flex flex-wrap justify-center gap-4"><PillButton to="/contact/" variant="light">Me contacter</PillButton>{!ACTIVITE_SUSPENDUE && <PillButton to="/estimation/" variant="light">Estimation offerte</PillButton>}</div></Reveal></div>
       </section>
     </div>
   </>

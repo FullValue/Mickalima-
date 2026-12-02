@@ -73,7 +73,7 @@ const NOSBIENS_SCHEMA = {
   description:
     'Maisons et appartements accompagnés par Mickaël Lima dans le Pays de Gex.',
   url: 'https://mickael-lima.immo/nos-biens/',
-  about: { '@type': 'RealEstateAgent', name: 'Mickaël Lima' },
+  about: { '@type': 'ProfessionalService', name: 'Mickaël Lima' },
 };
 
 const HAS_EN_VENTE = BIENS.some((p) => p.status !== 'Vendu');

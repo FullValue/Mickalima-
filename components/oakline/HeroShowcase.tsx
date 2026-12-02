@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE, TRANSITION_TEXTE, TRANSITION_TITRE } from '../transition';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
@@ -190,7 +191,7 @@ export const HeroShowcase: React.FC = () => {
 
   return (
     <section
-      aria-label="Mickaël Lima, expert immobilier dans le Pays de Gex"
+      aria-label="Mickaël Lima, conseiller immobilier dans le Pays de Gex"
       className="relative flex min-h-[100svh] flex-col overflow-hidden rounded-b-[32px] shadow-[0_30px_80px_-30px_rgba(1,29,65,0.45)]"
     >
       {/* Image de fond unique: Ken Burns lent */}
@@ -227,14 +228,14 @@ export const HeroShowcase: React.FC = () => {
           className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] backdrop-blur-sm"
         >
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white/70" />
-          Agent immobilier indépendant · Pays de Gex
+          Conseiller immobilier · Pays de Gex
         </m.p>
 
         <h1 className="max-w-5xl font-serif text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
-          <SplitWordsSafe text="Vendez votre bien dans le Pays de Gex" delay={0.25} />
+          <SplitWordsSafe text={ACTIVITE_SUSPENDUE ? "L’immobilier dans le Pays de Gex" : "Vendez votre bien dans le Pays de Gex"} delay={0.25} />
           <br />
           <span className="font-accent italic text-white">
-            <SplitWordsSafe text="au meilleur prix" delay={0.45} />
+            <SplitWordsSafe text={ACTIVITE_SUSPENDUE ? 'avec un interlocuteur unique' : 'au meilleur prix'} delay={0.45} />
           </span>
         </h1>
 
@@ -244,9 +245,9 @@ export const HeroShowcase: React.FC = () => {
           transition={{ duration: 0.8, ease: EASE, delay: 0.7 }}
           className="mt-7 max-w-xl font-serif text-base font-light leading-relaxed text-white/85 md:text-lg"
         >
-          Un agent immobilier indépendant plutôt qu’une agence immobilière :
-          estimation argumentée, présentation professionnelle et diffusion
-          adaptée à chaque bien du Pays de Gex.
+          {ACTIVITE_SUSPENDUE
+            ? 'Connaissance du marché local, frontaliers et clientèle internationale, suivi personnel du premier échange à la signature.'
+            : 'Un interlocuteur unique, du premier rendez-vous à la signature : estimation argumentée, présentation professionnelle et diffusion adaptée à chaque bien du Pays de Gex.'}
         </m.p>
       </div>
 
@@ -258,6 +259,16 @@ export const HeroShowcase: React.FC = () => {
           transition={{ duration: 0.9, ease: EASE, delay: 0.85 }}
           className="mx-auto w-full max-w-3xl rounded-[28px] border border-white/25 bg-white/10 p-6 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.65)] backdrop-blur-2xl md:p-8"
         >
+          {ACTIVITE_SUSPENDUE ? (
+            <div className="text-center text-white">
+              <h2 className="font-serif text-2xl tracking-tight md:text-[1.75rem]">{TRANSITION_TITRE}</h2>
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/75">{TRANSITION_TEXTE}</p>
+              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <PillButton href="tel:+33769313502" variant="light">07 69 31 35 02</PillButton>
+                <PillButton href="mailto:mickainvest@gmail.com" variant="ghost">mickainvest@gmail.com</PillButton>
+              </div>
+            </div>
+          ) : (
           <AnimatePresence mode="wait" initial={false}>
             {/* ---------- INTENTION ---------- */}
             {mode === 'intent' && (
@@ -650,6 +661,7 @@ export const HeroShowcase: React.FC = () => {
               </m.div>
             )}
           </AnimatePresence>
+          )}
         </m.div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from './transition';
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { BLOG_POSTS, IMAGES } from '../constants';
@@ -7,6 +8,14 @@ import { m } from 'framer-motion';
 import { PillButton, SectionLabel } from './oakline/primitives';
 
 const LAST_MODIFIED_DATE = '2026-09-29';
+
+
+/** Transition : retire des articles les liens vers l'estimation et les paragraphes d'offre (class="offre"). */
+const sansOffre = (html: string): string =>
+  html
+    .replace(/<p class="offre">[\s\S]*?<\/p>/g, '')
+    .replace(/<p>\s*<a href="\/estimation\/">[\s\S]*?<\/a>\s*<\/p>/g, '')
+    .replace(/<a href="\/estimation\/">[\s\S]*?<\/a>/g, '<a href="/prix-immobilier/pays-de-gex/">Prix par commune</a>');
 
 export const BlogPostPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -143,7 +152,7 @@ export const BlogPostPage: React.FC = () => {
                     <img src={IMAGES.heroAgent} alt="Mickaël Lima" className="w-full h-full object-cover" />
                   </div>
                   <p className="font-serif text-xl leading-tight text-[#011d41]">Mickaël Lima</p>
-                  <p className="mb-4 mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#011d41]/65">Expert immobilier</p>
+                  <p className="mb-4 mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#011d41]/65">Conseiller immobilier</p>
                   <p className="hidden text-sm leading-relaxed text-gray-500 lg:block">
                     Analyses du marché immobilier gessien et conseils adaptés à chaque projet.
                   </p>
@@ -183,7 +192,7 @@ export const BlogPostPage: React.FC = () => {
               {/* Added specific CSS rules to ensure gorgeous typography and blue details */}
               <div
                 className="prose prose-lg w-full max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight prose-headings:text-[#011d41] prose-headings:mt-14 prose-headings:mb-5 prose-h2:text-3xl prose-h3:text-2xl prose-p:max-w-[68ch] prose-p:text-[#4f5968] prose-p:leading-[1.85] prose-p:mb-7 prose-a:font-semibold prose-a:text-[#011d41] prose-a:underline prose-a:decoration-[#011d41]/25 prose-a:underline-offset-4 hover:prose-a:decoration-[#011d41] prose-img:my-10 prose-img:w-full prose-img:rounded-[24px] prose-img:border prose-img:border-[#ebebeb] prose-blockquote:my-10 prose-blockquote:rounded-[20px] prose-blockquote:border-l-0 prose-blockquote:bg-[#011d41] prose-blockquote:px-8 prose-blockquote:py-7 prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:text-white prose-strong:font-semibold prose-strong:text-[#011d41] prose-ul:my-7 prose-ul:rounded-[20px] prose-ul:bg-[#fafafa] prose-ul:px-8 prose-ul:py-6 prose-li:my-2 prose-li:text-[#4f5968] marker:text-[#011d41]"
-                dangerouslySetInnerHTML={{ __html: post.content || '' }}
+                dangerouslySetInnerHTML={{ __html: ACTIVITE_SUSPENDUE ? sansOffre(post.content || '') : post.content || '' }}
               />
 
               {/* Navigation Bottom Footer */}

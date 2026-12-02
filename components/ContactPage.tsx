@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE, TRANSITION_TEXTE, TRANSITION_TITRE } from './transition';
 import React from 'react';
 import {
     Mail,
@@ -34,10 +35,10 @@ import {
 const CONTACT_SCHEMA = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Contact : Mickaël Lima, expert immobilier Pays de Gex',
+    name: 'Contact : Mickaël Lima, conseiller immobilier Pays de Gex',
     url: 'https://mickael-lima.immo/contact/',
     mainEntity: {
-        '@type': 'RealEstateAgent',
+        '@type': 'ProfessionalService',
         name: 'Mickaël Lima',
         telephone: '+33769313502',
         email: 'mickainvest@gmail.com',
@@ -91,7 +92,7 @@ export const ContactPage: React.FC = () => {
         }
     };
 
-    const faqs = [
+    const allFaqs = [
         {
             question: "Combien de temps prend une estimation complète ?",
             answer: "Après la visite du bien, je vous transmets une estimation argumentée sous 24 h, fondée sur ses caractéristiques et sur les ventes comparables."
@@ -109,12 +110,14 @@ export const ContactPage: React.FC = () => {
             answer: "Oui. Mon expertise couvre le Pays de Gex et l'agglomération frontalière. Cette connaissance locale permet de positionner chaque bien avec précision et de toucher les acquéreurs pertinents, en France comme côté genevois."
         }
     ];
+    // Transition : uniquement la question sur la zone couverte.
+    const faqs = ACTIVITE_SUSPENDUE ? allFaqs.filter((f) => f.question.startsWith('Couvrez-vous')) : allFaqs;
 
     return (
         <>
         <SEO
-            title="Contact | Estimation Gratuite: Mickaël Lima Pays de Gex"
-            description="Contactez Mickaël Lima pour une estimation gratuite et confidentielle de votre bien dans le Pays de Gex. Première réponse sous 24 h, déplacement sur site inclus."
+            title={ACTIVITE_SUSPENDUE ? "Contact : Mickaël Lima, conseiller immobilier Pays de Gex" : "Contact | Estimation Gratuite: Mickaël Lima Pays de Gex"}
+            description={ACTIVITE_SUSPENDUE ? "Coordonnées de Mickaël Lima, conseiller immobilier dans le Pays de Gex : téléphone et email." : "Contactez Mickaël Lima pour une estimation gratuite et confidentielle de votre bien dans le Pays de Gex. Première réponse sous 24 h, déplacement sur site inclus."}
             canonical="/contact"
             schema={CONTACT_SCHEMA}
         />
@@ -147,9 +150,9 @@ export const ContactPage: React.FC = () => {
                     </Reveal>
                     <Reveal delay={0.16}>
                         <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
-                            Une question, une estimation, un projet de vente ?
+                            {ACTIVITE_SUSPENDUE ? TRANSITION_TEXTE : <>Une question, une estimation, un projet de vente ?
                             Première réponse sous 24 h, déplacement sur site
-                            inclus dans tout le Pays de Gex.
+                            inclus dans tout le Pays de Gex.</>}
                         </p>
                     </Reveal>
                 </div>
@@ -185,10 +188,10 @@ export const ContactPage: React.FC = () => {
                                         <span className="italic">votre projet.</span>
                                     </h2>
                                     <p className="mb-12 mt-6 max-w-sm leading-relaxed text-white/70">
-                                        Une question, une estimation, un projet
+                                        {ACTIVITE_SUSPENDUE ? 'Pour toute question, je reste joignable par téléphone et par email.' : <>Une question, une estimation, un projet
                                         de vente ? Je suis à votre écoute pour
                                         un échange confidentiel et sans
-                                        engagement.
+                                        engagement.</>}
                                     </p>
 
                                     {/* Accès rapides : appel direct + email */}
@@ -240,6 +243,13 @@ export const ContactPage: React.FC = () => {
 
                             {/* Panneau droit: formulaire */}
                             <div className="relative flex flex-col justify-center bg-white p-10 md:p-14 lg:w-7/12">
+                                {ACTIVITE_SUSPENDUE ? (
+                                    <div className="text-[#011d41]">
+                                        <h2 className="font-serif text-3xl tracking-tight md:text-4xl">{TRANSITION_TITRE}</h2>
+                                        <p className="mt-5 leading-relaxed text-gray-600 md:text-lg">{TRANSITION_TEXTE}</p>
+                                        <p className="mt-5 leading-relaxed text-gray-600">Téléphone : <a href="tel:+33769313502" className="font-semibold underline">07 69 31 35 02</a><br />Email : <a href="mailto:mickainvest@gmail.com" className="font-semibold underline">mickainvest@gmail.com</a></p>
+                                    </div>
+                                ) : (
                                 <m.form
                                     onSubmit={handleSubmit}
                                     initial={{ opacity: 0, y: 30 }}
@@ -337,6 +347,7 @@ export const ContactPage: React.FC = () => {
                                         )}
                                     </div>
                                 </m.form>
+                                )}
                             </div>
                         </div>
                     </Reveal>
@@ -344,6 +355,7 @@ export const ContactPage: React.FC = () => {
             </section>
 
             {/* ---------------------------------- CHARTE */}
+            {!ACTIVITE_SUSPENDUE && (
             <section className="border-t border-[#ebebeb] bg-white py-24">
                 <div className="container mx-auto px-6">
                     <SectionHeader
@@ -389,6 +401,7 @@ export const ContactPage: React.FC = () => {
                     </div>
                 </div>
             </section>
+            )}
 
             {/* ---------------------------------- FAQ + ZONE */}
             <section aria-labelledby="contact-faq-title" className="bg-white py-20 md:py-24">

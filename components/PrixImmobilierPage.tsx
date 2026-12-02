@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from './transition';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { m } from 'framer-motion';
@@ -61,7 +62,7 @@ export const PrixImmobilierPage: React.FC = () => {
     },
     {
       '@context': 'https://schema.org',
-      '@type': 'RealEstateAgent',
+      '@type': 'ProfessionalService',
       name: 'Mickaël Lima',
       url: 'https://mickael-lima.immo',
       telephone: '+33769313502',
@@ -207,6 +208,7 @@ export const PrixImmobilierPage: React.FC = () => {
         </section>
 
         {/* ── Estimation : votre bien vs la médiane ── */}
+        {!ACTIVITE_SUSPENDUE && (
         <section id="estimation-commune" className="py-20 bg-surface border-b border-gray-100 scroll-mt-28">
           <div className="container mx-auto px-6 max-w-5xl grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
             <div>
@@ -217,12 +219,13 @@ export const PrixImmobilierPage: React.FC = () => {
                 Une médiane mélange des biens très différents. L’état, l’étage, la vue, le terrain ou la proximité de la douane font varier le prix d’un bien de plusieurs centaines d’euros par m².
               </p>
               <p className="mt-4 text-gray-600 font-light text-lg leading-relaxed">
-                Agent immobilier indépendant, Mickaël Lima visite votre bien et vous remet un avis de valeur argumenté, gratuit et sans engagement.
+                Conseiller immobilier, Mickaël Lima visite votre bien et vous remet un avis de valeur argumenté, gratuit et sans engagement.
               </p>
             </div>
             <CommuneLeadForm communeName={commune.name} communeCp={commune.cp} />
           </div>
         </section>
+        )}
 
         {/* ── Analyse marché ── */}
         <section className="py-20 bg-surface border-b border-gray-100">
@@ -339,6 +342,7 @@ export const PrixImmobilierPage: React.FC = () => {
         )}
 
         {/* ── CTA Estimation ── */}
+        {!ACTIVITE_SUSPENDUE && (
         <section id="estimation" className="py-24 bg-primary relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
           <div className="container mx-auto px-6 max-w-4xl relative z-10 text-center">
@@ -388,8 +392,10 @@ export const PrixImmobilierPage: React.FC = () => {
             </m.div>
           </div>
         </section>
+        )}
 
         {/* ── Lien estimation commune ── */}
+        {!ACTIVITE_SUSPENDUE && (
         <section className="py-16 bg-surface border-t border-gray-100">
           <div className="container mx-auto px-6 max-w-5xl flex flex-col md:flex-row items-center justify-between gap-8">
             <div>
@@ -414,6 +420,7 @@ export const PrixImmobilierPage: React.FC = () => {
             </Link>
           </div>
         </section>
+        )}
 
       </div>
     </>

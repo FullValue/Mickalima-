@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from './transition';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { m } from 'framer-motion';
@@ -15,6 +16,7 @@ import { GOOGLE_REVIEWS_COUNT, COMMUNES, COMMUNE_DVF_PERIOD, COMMUNE_DVF_SOURCE,
 import { SEO } from './SEO';
 import { CommuneLinks } from './CommuneLinks';
 import { CommuneLeadForm } from './CommuneLeadForm';
+import { TransitionCard } from './TransitionNotice';
 
 export const CommuneEstimationPage: React.FC = () => {
   const { commune: communeSlug } = useParams<{ commune: string }>();
@@ -64,7 +66,7 @@ export const CommuneEstimationPage: React.FC = () => {
     },
     {
       '@context': 'https://schema.org',
-      '@type': 'RealEstateAgent',
+      '@type': 'ProfessionalService',
       name: 'Mickaël Lima',
       url: 'https://mickael-lima.immo',
       telephone: '+33769313502',
@@ -82,11 +84,13 @@ export const CommuneEstimationPage: React.FC = () => {
         addressRegion: 'Ain',
         addressCountry: 'FR',
       },
-      description: `Agent immobilier indépendant à ${commune.name} (${commune.cp}) : estimation gratuite, vente de maisons et d'appartements dans le Pays de Gex.`,
+      description: ACTIVITE_SUSPENDUE
+        ? `Conseiller immobilier à ${commune.name} (${commune.cp}) : marché local, prix des maisons et des appartements dans le Pays de Gex.`
+        : `Conseiller immobilier à ${commune.name} (${commune.cp}) : estimation gratuite, vente de maisons et d'appartements dans le Pays de Gex.`,
     },
   ];
 
-  const faqs = [
+  const allFaqs = [
     {
       question: `Comment estimer mon bien à ${commune.name} en ${year} ?`,
       answer: `Sur les ventes DVF exploitables de ${COMMUNE_DVF_PERIOD}, le prix médian à ${commune.name} est de ${commune.prixApptMin.toLocaleString('fr-FR')} €/m² pour les appartements et de ${commune.prixMaisonMin.toLocaleString('fr-FR')} €/m² pour les maisons. Ces médianes ne sont pas une estimation de votre bien : son état, son adresse et ses caractéristiques doivent être étudiés séparément.`,
@@ -96,20 +100,24 @@ export const CommuneEstimationPage: React.FC = () => {
       answer: `Il n'existe pas ici de délai moyen de vente publié et comparable pour ${commune.name}. La durée dépend du bien, du prix demandé, de la demande au moment de la mise en vente et de la stratégie de commercialisation.`,
     },
     {
-      question: `Agent immobilier indépendant ou agence immobilière à ${commune.name} ?`,
-      answer: `Une agence immobilière répartit les dossiers entre plusieurs négociateurs. En tant qu'agent immobilier indépendant, Mickaël Lima suit lui-même chaque vente à ${commune.name}, de l'estimation à la signature chez le notaire, avec un seul interlocuteur.`,
+      question: `Pourquoi un interlocuteur unique pour vendre à ${commune.name} ?`,
+      answer: `Mickaël Lima suit lui-même chaque dossier à ${commune.name}, de la première visite à la signature chez le notaire : un seul interlocuteur du début à la fin.`,
     },
     {
       question: `L'estimation est-elle vraiment gratuite et sans engagement ?`,
       answer: `Oui. L'estimation est gratuite, confidentielle et sans engagement. Elle comprend une visite sur site et l'analyse de transactions comparables récentes, choisies selon le type de bien et le secteur pertinent.`,
     },
   ];
+  // Transition : pas de question sur l'estimation gratuite.
+  const faqs = ACTIVITE_SUSPENDUE ? allFaqs.slice(0, 3) : allFaqs;
 
   return (
     <>
       <SEO
-        title={`Immobilier ${commune.name} : estimation gratuite | Mickaël Lima`}
-        description={`Immobilier à ${commune.name} (${commune.cp}) : agent indépendant plutôt qu'agence immobilière. Estimation gratuite, maisons ${commune.prixMaisonMin.toLocaleString('fr-FR')} €/m² en médiane DVF.`}
+        title={ACTIVITE_SUSPENDUE ? `Immobilier ${commune.name} : prix et marché local | Mickaël Lima` : `Immobilier ${commune.name} : estimation gratuite | Mickaël Lima`}
+        description={ACTIVITE_SUSPENDUE
+          ? `Immobilier à ${commune.name} (${commune.cp}) : marché local et prix, maisons ${commune.prixMaisonMin.toLocaleString('fr-FR')} €/m² en médiane DVF.`
+          : `Immobilier à ${commune.name} (${commune.cp}) avec un conseiller immobilier dédié. Estimation gratuite, maisons ${commune.prixMaisonMin.toLocaleString('fr-FR')} €/m² en médiane DVF.`}
         canonical={`/${commune.slug}/estimation-immobiliere/`}
         schema={schema}
       />
@@ -142,7 +150,7 @@ export const CommuneEstimationPage: React.FC = () => {
 
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 <span className="bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full">
-                  Estimation gratuite
+                  {ACTIVITE_SUSPENDUE ? 'Marché local' : 'Estimation gratuite'}
                 </span>
                 <span className="flex items-center gap-2 text-white/70 text-xs font-bold uppercase tracking-widest">
                   <MapPin size={12} /> {commune.distanceGeneve} de Genève à vol d'oiseau
@@ -157,9 +165,11 @@ export const CommuneEstimationPage: React.FC = () => {
                 </span>
               </h1>
 
+              {!ACTIVITE_SUSPENDUE && (
               <p className="text-white/85 text-lg font-light max-w-xl leading-relaxed mb-4">
-                Agent immobilier indépendant, je vous accompagne pour vendre votre maison ou votre appartement à {commune.name}, avec le suivi direct qu’une agence immobilière ne donne pas toujours.
+                Conseiller immobilier, je vous accompagne pour vendre votre maison ou votre appartement à {commune.name}, avec un suivi direct du premier rendez-vous à la signature.
               </p>
+              )}
               <p className="text-white/70 text-lg font-light max-w-xl leading-relaxed">
                 {commune.descriptionMarche}
               </p>
@@ -172,7 +182,7 @@ export const CommuneEstimationPage: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="scroll-mt-28"
             >
-              <CommuneLeadForm communeName={commune.name} communeCp={commune.cp} />
+              {ACTIVITE_SUSPENDUE ? <TransitionCard /> : <CommuneLeadForm communeName={commune.name} communeCp={commune.cp} />}
             </m.div>
           </div>
         </section>
@@ -298,7 +308,7 @@ export const CommuneEstimationPage: React.FC = () => {
         </section>
 
         {/* ── CTA Estimation ── */}
-        <section className="py-24 bg-primary relative overflow-hidden">
+        {!ACTIVITE_SUSPENDUE && <section className="py-24 bg-primary relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
           <div className="container mx-auto px-6 max-w-4xl relative z-10 text-center">
             <m.div
@@ -346,7 +356,7 @@ export const CommuneEstimationPage: React.FC = () => {
               </div>
             </m.div>
           </div>
-        </section>
+        </section>}
 
         {/* ── FAQ ── */}
         <section className="py-24 bg-white">
@@ -358,7 +368,7 @@ export const CommuneEstimationPage: React.FC = () => {
               transition={{ duration: 0.7 }}
             >
               <h2 className="text-4xl md:text-5xl font-medium text-textMain tracking-tight mb-12 break-words hyphens-auto">
-                Questions sur l'estimation
+                {ACTIVITE_SUSPENDUE ? 'Questions fréquentes' : 'Questions sur l\'estimation'}
                 <br />
                 <span className="font-newsletter italic font-normal">
                   à {commune.name}
@@ -431,12 +441,12 @@ export const CommuneEstimationPage: React.FC = () => {
                 );
               })}
               <Link
-                to="/estimation/"
+                to={ACTIVITE_SUSPENDUE ? '/prix-immobilier/pays-de-gex/' : '/estimation/'}
                 className="group flex items-center justify-between bg-primary rounded-[10px] p-6 hover:bg-textMain transition-all"
               >
                 <div>
                   <p className="font-bold text-white text-lg">Toutes les communes</p>
-                  <p className="text-white/60 text-sm font-light mt-0.5">Estimation gratuite · 9 communes</p>
+                  <p className="text-white/60 text-sm font-light mt-0.5">{ACTIVITE_SUSPENDUE ? 'Prix au m² · 9 communes' : 'Estimation gratuite · 9 communes'}</p>
                 </div>
                 <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all shrink-0">
                   <ArrowUpRight size={16} className="text-white" />

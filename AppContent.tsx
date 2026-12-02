@@ -13,6 +13,8 @@ import { About } from './components/About';
 import { NosBiens } from './components/NosBiens';
 import { NosBiensDetail } from './components/NosBiensDetail';
 import { PAGES_BIENS_VISIBLES } from './components/biensData';
+import { ACTIVITE_SUSPENDUE } from './components/transition';
+import { TransitionBanner, TransitionPage } from './components/TransitionNotice';
 import { Partners } from './components/Partners';
 import { Blog } from './components/Blog';
 import { BlogPostPage } from './components/BlogPostPage';
@@ -46,17 +48,17 @@ const HOMEPAGE_SCHEMA = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Mickaël Lima — Agent immobilier indépendant, Pays de Gex',
+    name: 'Mickaël Lima — Conseiller immobilier, Pays de Gex',
     url: 'https://mickael-lima.immo/',
     inLanguage: 'fr-FR',
     publisher: { '@type': 'Person', name: 'Mickaël Lima' },
   },
   {
     '@context': 'https://schema.org',
-    '@type': ['RealEstateAgent', 'LocalBusiness'],
+    '@type': 'ProfessionalService',
     name: 'Mickaël Lima',
     description:
-      'Agent immobilier indépendant basé à Divonne-les-Bains, dans le Pays de Gex. Estimation gratuite, mise en valeur professionnelle et stratégie de vente adaptée à chaque bien.',
+      'Agent commercial immobilier basé à Divonne-les-Bains, dans le Pays de Gex : conseil, mise en valeur professionnelle et stratégie de vente adaptée à chaque bien.',
     url: 'https://mickael-lima.immo',
     telephone: '+33769313502',
     email: 'mickainvest@gmail.com',
@@ -95,7 +97,7 @@ const HOMEPAGE_SCHEMA = [
     employee: {
       '@type': 'Person',
       name: 'Mickaël Lima Dos Santos',
-      jobTitle: 'Agent immobilier indépendant',
+      jobTitle: 'Agent commercial immobilier',
       description: "Plus de 8 ans d'expérience en promotion immobilière et prospection foncière dans le Pays de Gex",
       telephone: '+33769313502',
       email: 'mickainvest@gmail.com',
@@ -113,7 +115,7 @@ const HOMEPAGE_SCHEMA = [
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Mickaël Lima',
-    jobTitle: 'Agent immobilier indépendant',
+    jobTitle: 'Agent commercial immobilier',
     knowsAbout: [
       'Immobilier Pays de Gex',
       'Marché frontalier franco-suisse',
@@ -128,8 +130,8 @@ const HOMEPAGE_SCHEMA = [
 const HomePage: React.FC = () => (
   <>
     <SEO
-      title="Agence immobilière Pays de Gex : agent indépendant | Mickaël Lima"
-      description="Agent immobilier indépendant dans le Pays de Gex, alternative à l'agence immobilière : estimation gratuite, mise en valeur professionnelle, vente au juste prix."
+      title="Immobilier Pays de Gex : conseiller immobilier | Mickaël Lima"
+      description="Mickaël Lima, conseiller immobilier dans le Pays de Gex : connaissance du marché local, clientèle frontalière et internationale, suivi personnel du premier échange à la signature."
       canonical="/"
       schema={HOMEPAGE_SCHEMA}
     />
@@ -139,10 +141,10 @@ const HomePage: React.FC = () => (
     <TestimonialsShowcase />
     <FeaturedProperties />
     <NeighborhoodsGrid />
-    <PortalsParallax />
+    {!ACTIVITE_SUSPENDUE && <PortalsParallax />}
     <InsightsTeaser />
-    <CtaContact />
-    <FaqAccordion />
+    {ACTIVITE_SUSPENDUE ? <TransitionBanner /> : <CtaContact />}
+    {!ACTIVITE_SUSPENDUE && <FaqAccordion />}
   </>
 );
 
@@ -190,8 +192,8 @@ export const AppContent: React.FC = () => {
         >
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/mandat-signature" element={<MandatSignature />} />
-          <Route path="/mandat-exclusif" element={<MandatExclusif />} />
+          <Route path="/mandat-signature" element={ACTIVITE_SUSPENDUE ? <TransitionPage canonical="/mandat-signature" title="Mandat Signature" /> : <MandatSignature />} />
+          <Route path="/mandat-exclusif" element={ACTIVITE_SUSPENDUE ? <TransitionPage canonical="/mandat-exclusif" title="Mandat Exclusif" /> : <MandatExclusif />} />
           <Route path="/nos-biens" element={PAGES_BIENS_VISIBLES ? <NosBiens /> : <Navigate to="/" replace />} />
           <Route path="/nos-biens/:slug" element={PAGES_BIENS_VISIBLES ? <NosBiensDetail /> : <Navigate to="/" replace />} />
           <Route path="/about" element={<About />} />
@@ -199,7 +201,7 @@ export const AppContent: React.FC = () => {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/estimation" element={<Estimation />} />
+          <Route path="/estimation" element={ACTIVITE_SUSPENDUE ? <TransitionPage canonical="/estimation" title="Estimation immobilière" /> : <Estimation />} />
           <Route path="/mentions-legales" element={<MentionsLegales />} />
           <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
           <Route path="/:commune/estimation-immobiliere" element={<CommuneEstimationPage />} />

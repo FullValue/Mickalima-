@@ -1,20 +1,17 @@
-# Mickaël Lima — Agent immobilier indépendant, Pays de Gex
+# Mickaël Lima — Conseiller immobilier, Pays de Gex
 
 > License: RSL-1.0
 
-> Fiche mise à jour le 25 novembre 2026.
+> Fiche mise à jour le 2 décembre 2026.
 
-> Mickaël Lima est agent commercial immobilier indépendant,
+> Mickaël Lima est agent commercial immobilier (il n'est pas titulaire de la carte professionnelle),
 basé à Divonne-les-Bains (01220),
 spécialiste du marché frontalier franco-suisse.
 
-## Services
-- Estimation immobilière gratuite à domicile (estimation argumentée sous 24 h après la visite)
-- Vente de maisons et appartements dans le Pays de Gex
-- Accompagnement vendeurs du mandat à la signature
-- Accompagnement acheteurs
-- Immobilier de prestige et propriétés de luxe
-- Photos professionnelles et vidéos 4K drone
+## Activité
+Période de transition (décembre 2026) : Mickaël Lima rejoint un nouveau réseau immobilier.
+Aucune prestation de transaction (mandat, estimation en vue d'une vente) n'est proposée
+pour le moment. Reprise annoncée sur ce site avec les mentions du nouveau mandant.
 
 ## Zone de couverture
 Divonne-les-Bains, Ferney-Voltaire, Saint-Genis-Pouilly,
@@ -35,27 +32,17 @@ Site : [mickael-lima.immo](https://mickael-lima.immo/)
 
 ## Pages
 
-- [/](https://mickael-lima.immo/): Accueil : présentation de Mickaël Lima, estimation gratuite,
-  services immobiliers dans le Pays de Gex
-- [/estimation](https://mickael-lima.immo/estimation/): Estimation immobilière gratuite à domicile,
-  méthode, zones couvertes, formulaire de contact
+- [/](https://mickael-lima.immo/): Accueil : présentation de Mickaël Lima, conseiller immobilier
+  dans le Pays de Gex
+- [/estimation](https://mickael-lima.immo/estimation/): Estimation immobilière (suspendue pendant la transition)
 - [/about](https://mickael-lima.immo/about/): Biographie, 8 ans d'expérience,
   spécialiste marché franco-suisse
 - [/blog](https://mickael-lima.immo/blog/): Articles sur le marché immobilier Pays de Gex,
   conseils vendeurs et acheteurs, actualités locales
-- [/contact](https://mickael-lima.immo/contact/): Coordonnées complètes, formulaire,
+- [/contact](https://mickael-lima.immo/contact/): Coordonnées complètes,
   328 Rue des Fontanettes Divonne-les-Bains
-- [/mandat-exclusif](https://mickael-lima.immo/mandat-exclusif/): Explication du mandat exclusif,
-  avantages pour le vendeur, engagement de Mickaël Lima
 
 ## Questions fréquentes
-
-**Qu'est-ce qu'une estimation immobilière gratuite dans le Pays de Gex ?**
-Mickaël Lima propose une estimation gratuite réalisée à domicile ;
-l'estimation argumentée est transmise sous 24 h après la visite.
-Elle prend en compte les spécificités du marché
-frontalier franco-suisse, les prix au m² par commune, et la proximité
-avec Genève et le CERN.
 
 **Pourquoi choisir un agent spécialisé dans le marché franco-suisse ?**
 Le Pays de Gex est un marché atypique : forte demande de frontaliers,
@@ -71,7 +58,7 @@ Grilly, Versonnex, Collonges, Péron, Challex, Vesancy, Farges,
 
 ## Pages programmatiques par commune (9 communes × 3 templates = 27 URLs)
 
-### Estimation immobilière par commune
+### Immobilier par commune
 - [ferney voltaire › estimation immobiliere](https://mickael-lima.immo/ferney-voltaire/estimation-immobiliere/)
 - [saint genis pouilly › estimation immobiliere](https://mickael-lima.immo/saint-genis-pouilly/estimation-immobiliere/)
 - [divonne les bains › estimation immobiliere](https://mickael-lima.immo/divonne-les-bains/estimation-immobiliere/)

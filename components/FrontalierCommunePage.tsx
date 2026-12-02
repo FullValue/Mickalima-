@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from './transition';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { m } from 'framer-motion';
@@ -89,7 +90,7 @@ export const FrontalierCommunePage: React.FC = () => {
     },
     {
       '@context': 'https://schema.org',
-      '@type': 'RealEstateAgent',
+      '@type': 'ProfessionalService',
       name: 'Mickaël Lima',
       url: 'https://mickael-lima.immo',
       telephone: '+33769313502',
@@ -115,7 +116,7 @@ export const FrontalierCommunePage: React.FC = () => {
     <>
       <SEO
         title={`Vivre à ${commune.name} en travaillant à Genève : guide ${year}`}
-        description={`Acheter à ${commune.name} (${commune.cp}) en travaillant à Genève : trajets, prix DVF et points à vérifier. Guide local par Mickaël Lima, agent immobilier indépendant.`}
+        description={`Acheter à ${commune.name} (${commune.cp}) en travaillant à Genève : trajets, prix DVF et points à vérifier. Guide local par Mickaël Lima, conseiller immobilier.`}
         canonical={`/frontalier/${commune.slug}`}
         schema={schema}
       />
@@ -567,6 +568,7 @@ export const FrontalierCommunePage: React.FC = () => {
         </section>
 
         {/* ── Link vers estimation ── */}
+        {!ACTIVITE_SUSPENDUE && (
         <section className="py-16 bg-surface border-t border-gray-100">
           <div className="container mx-auto px-6 max-w-5xl flex flex-col md:flex-row items-center justify-between gap-8">
             <div>
@@ -591,6 +593,7 @@ export const FrontalierCommunePage: React.FC = () => {
             </Link>
           </div>
         </section>
+        )}
 
       </div>
     </>

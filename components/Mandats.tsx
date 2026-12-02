@@ -31,7 +31,7 @@ import { wrap, ServiceHero, StickyIntro, WhiteCard, TwoCol, RecapBand, ServiceSt
  */
 
 const MANDAT_PROVIDER = {
-  '@type': 'RealEstateAgent',
+  '@type': 'ProfessionalService',
   name: 'Mickaël Lima',
   url: 'https://mickael-lima.immo',
   telephone: '+33769313502',

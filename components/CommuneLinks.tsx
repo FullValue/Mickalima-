@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from './transition';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
@@ -17,7 +18,7 @@ interface CommuneLinksProps {
  */
 export const CommuneLinks: React.FC<CommuneLinksProps> = ({ slug, name, current }) => {
   const pages: { key: Current; to: string; label: string; sub: string }[] = [
-    { key: 'immobilier', to: `/${slug}/estimation-immobiliere/`, label: `Immobilier à ${name}`, sub: 'Agent indépendant · estimation gratuite' },
+    { key: 'immobilier', to: `/${slug}/estimation-immobiliere/`, label: `Immobilier à ${name}`, sub: ACTIVITE_SUSPENDUE ? 'Marché local et repères de prix' : 'Conseiller immobilier · estimation gratuite' },
     { key: 'prix', to: `/prix-immobilier/${slug}/`, label: `Prix au m² à ${name}`, sub: 'Médianes DVF des maisons et appartements' },
     { key: 'frontalier', to: `/frontalier/${slug}/`, label: `Vivre à ${name} en travaillant à Genève`, sub: 'Trajets, prix et points à vérifier' },
   ];

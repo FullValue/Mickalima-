@@ -358,7 +358,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
     <h2>Dans le Pays de Gex, ce qui fait la différence</h2>
     <p>Le marché gessien a ses particularités : beaucoup d'acquéreurs travaillent en Suisse, les prix varient nettement d'une commune à l'autre, et l'écart entre deux biens proches tient souvent à la vue, au terrain ou au temps de trajet vers Genève. Les repères notariaux par commune sont détaillés dans l'article sur les <a href="/blog/prix-m2-pays-de-gex-2026/">prix au m² dans le Pays de Gex</a>. Un professionnel qui connaît ces ventes, qu'il travaille en agence ou en indépendant, sera mieux placé pour fixer un prix crédible dès la mise en vente.</p>
-    <p>Je travaille comme agent immobilier indépendant, basé à Divonne-les-Bains, et je suis personnellement chaque dossier, de l'estimation à la signature chez le notaire.</p>
+    <p class="offre">Je suis agent commercial immobilier, basé à Divonne-les-Bains, et je suis personnellement chaque dossier, de l'estimation à la signature chez le notaire.</p>
     <p><a href="/estimation/">Demander une estimation de mon bien →</a></p>
   `
   },
@@ -511,7 +511,7 @@ export const BLOG_POSTS: BlogPost[] = [
     <p>La plus-value réalisée sur la vente de votre <strong>résidence principale</strong> et de ses dépendances est totalement exonérée. Pour un autre bien (résidence secondaire, logement loué), la plus-value est imposée à <strong>19 %</strong> d'impôt sur le revenu et <strong>17,2 %</strong> de prélèvements sociaux, après des abattements qui augmentent avec la durée de détention : exonération d'impôt sur le revenu au-delà de <strong>22 ans</strong> et de prélèvements sociaux au-delà de <strong>30 ans</strong>. Le notaire calcule et verse l'impôt au moment de la vente. Source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10864">Service-Public.fr, plus-value immobilière</a>.</p>
 
     <h2>Par où commencer ?</h2>
-    <p>Par le prix. Je suis agent immobilier indépendant à Divonne-les-Bains : je visite votre maison et je vous remets un avis de valeur argumenté, fondé sur les ventes comparables de votre commune, gratuitement et sans engagement.</p>
+    <p class="offre">Par le prix. Je suis agent commercial immobilier à Divonne-les-Bains : je visite votre maison et je vous remets un avis de valeur argumenté, fondé sur les ventes comparables de votre commune, gratuitement et sans engagement.</p>
     <p><a href="/estimation/">Demander une estimation gratuite de ma maison →</a></p>
   `
   },
@@ -564,7 +564,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
     <h2>Une solution intermédiaire</h2>
     <p>Vendre seul n'empêche pas de se faire aider sur un point précis. Le plus utile est le prix : une estimation gratuite et sans engagement vous donne une fourchette fondée sur les ventes réelles de votre commune, que vous vendiez ensuite seul ou accompagné. Si vous confiez ensuite un mandat simple, il permet en général de continuer à chercher un acquéreur vous-même ; vérifiez la clause dans le mandat. Les différences sont expliquées dans l'article <a href="/blog/mandat-exclusif-ou-simple-pays-de-gex/">mandat exclusif ou mandat simple</a>, et le déroulé complet d'une vente dans <a href="/blog/vendre-sa-maison-pays-de-gex/">vendre sa maison dans le Pays de Gex : les 7 étapes</a>.</p>
-    <p>Je suis agent immobilier indépendant à Divonne-les-Bains : je peux estimer votre maison gratuitement, même si vous envisagez de la vendre seul.</p>
+    <p class="offre">Je suis agent commercial immobilier à Divonne-les-Bains : je peux estimer votre maison gratuitement, même si vous envisagez de la vendre seul.</p>
     <p><a href="/estimation/">Demander une estimation gratuite de ma maison →</a></p>
   `
   },
@@ -624,7 +624,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
     <h2>En résumé : quand les commander</h2>
     <p>Dès que vous décidez de vendre, avant la mise en ligne de l'annonce. Vous connaîtrez l'étiquette énergétique à afficher, vous éviterez de faire attendre un acquéreur, et vous pourrez fixer un prix qui tient compte des éventuels points faibles du bien. Le déroulé complet d'une vente est détaillé dans <a href="/blog/vendre-sa-maison-pays-de-gex/">vendre sa maison dans le Pays de Gex : les 7 étapes</a>, et les délais après l'accord dans l'article sur le <a href="/blog/compromis-de-vente-delais-pays-de-gex/">compromis de vente</a>.</p>
-    <p>Je suis agent immobilier indépendant à Divonne-les-Bains : lors de l'estimation gratuite de votre bien, je vous indique les diagnostics qui le concernent.</p>
+    <p class="offre">Je suis agent commercial immobilier à Divonne-les-Bains : lors de l'estimation gratuite de votre bien, je vous indique les diagnostics qui le concernent.</p>
     <p><a href="/estimation/">Demander une estimation gratuite de mon bien →</a></p>
   `
   }

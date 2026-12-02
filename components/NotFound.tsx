@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from './transition';
 import React from 'react';
 import { SEO } from './SEO';
 import { PillButton, SectionLabel } from './oakline/primitives';
@@ -11,7 +12,7 @@ export const NotFound: React.FC = () => (
   <>
     <SEO
       title="Page introuvable: Mickaël Lima"
-      description="Cette page n'existe pas ou a été déplacée. Retrouvez les biens à vendre, les prix par commune et l'estimation dans le Pays de Gex."
+      description="Cette page n'existe pas ou a été déplacée. Retrouvez les prix par commune et les guides immobiliers du Pays de Gex."
       noindex
     />
     <section className="flex min-h-[80vh] items-center bg-[#FAF9F6] px-6 py-32">
@@ -26,7 +27,7 @@ export const NotFound: React.FC = () => (
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <PillButton to="/" variant="solid" arrow>Accueil</PillButton>
           <PillButton to="/prix-immobilier/pays-de-gex/" variant="ghost">Prix par commune</PillButton>
-          <PillButton to="/estimation/" variant="ghost">Estimation</PillButton>
+          {!ACTIVITE_SUSPENDUE && <PillButton to="/estimation/" variant="ghost">Estimation</PillButton>}
         </div>
       </div>
     </section>

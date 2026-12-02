@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from './transition';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { m } from 'framer-motion';
@@ -23,7 +24,7 @@ export const PrixImmobilierPaysDeGex: React.FC = () => {
     },
     {
       '@context': 'https://schema.org',
-      '@type': 'RealEstateAgent',
+      '@type': 'ProfessionalService',
       name: 'Mickaël Lima',
       url: 'https://mickael-lima.immo',
       telephone: '+33769313502',
@@ -266,6 +267,7 @@ export const PrixImmobilierPaysDeGex: React.FC = () => {
         </section>
 
         {/* ── CTA Estimation ── */}
+        {!ACTIVITE_SUSPENDUE && (
         <section className="py-16 md:py-24 bg-surface">
           <div className="container mx-auto px-6 max-w-3xl text-center">
             <span className="inline-block py-1 px-4 rounded-full bg-primary/5 border border-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-6">
@@ -289,6 +291,7 @@ export const PrixImmobilierPaysDeGex: React.FC = () => {
             </Link>
           </div>
         </section>
+        )}
       </div>
     </>
   );

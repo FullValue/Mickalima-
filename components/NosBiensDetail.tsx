@@ -290,7 +290,7 @@ export const NosBiensDetail: React.FC = () => {
       ...(property.rooms ? { numberOfRooms: property.rooms } : {}),
       address: { '@type': 'PostalAddress', addressLocality: property.city, postalCode: property.cp, addressCountry: 'FR' },
     },
-    provider: { '@type': 'RealEstateAgent', name: 'Mickaël Lima', url: 'https://mickael-lima.immo/' },
+    provider: { '@type': 'ProfessionalService', name: 'Mickaël Lima', url: 'https://mickael-lima.immo/' },
   };
 
   return (

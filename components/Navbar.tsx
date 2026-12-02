@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from './transition';
 import React, { useState, useEffect } from 'react';
 import { IMAGES } from '../constants';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -145,6 +146,7 @@ export const Navbar: React.FC = () => {
                         </li>
 
                         {/* Dropdown Services & Mandats */}
+                        {!ACTIVITE_SUSPENDUE && (
                         <li className="relative group">
                             <button
                               className={`${getDesktopLinkClass(isMandatActive)} flex items-center gap-1.5`}
@@ -165,6 +167,7 @@ export const Navbar: React.FC = () => {
                                 </Link>
                             </div>
                         </li>
+                        )}
 
                         {DESKTOP_LINKS.map((link) => {
                             const active = isActivePath(link.to);
@@ -186,11 +189,11 @@ export const Navbar: React.FC = () => {
                 {/* Right Side - CTA & Mobile Toggle */}
                 <div className="flex items-center gap-3">
                     <PillButton
-                        to="/estimation/"
+                        to={ACTIVITE_SUSPENDUE ? '/contact/' : '/estimation/'}
                         variant="light"
                         className="hidden lg:inline-flex"
                     >
-                        Estimation offerte
+                        {ACTIVITE_SUSPENDUE ? 'Me contacter' : 'Estimation offerte'}
                     </PillButton>
 
                     {/* Mobile Toggle: pilule */}
@@ -230,6 +233,7 @@ export const Navbar: React.FC = () => {
                         </li>
 
                         {/* Accordéon Services & Mandats */}
+                        {!ACTIVITE_SUSPENDUE && (
                         <li className={`transition-all duration-500 delay-200 ${isMobileMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
                             <button
                                 onClick={() => setIsMobileMandatsOpen(!isMobileMandatsOpen)}
@@ -254,6 +258,7 @@ export const Navbar: React.FC = () => {
                                 </div>
                             </div>
                         </li>
+                        )}
 
                         {[
                             { label: 'À Propos', to: '/about/', delay: 'delay-300' },
@@ -270,11 +275,11 @@ export const Navbar: React.FC = () => {
                     </ul>
 
                     <PillButton
-                        to="/estimation/"
+                        to={ACTIVITE_SUSPENDUE ? '/contact/' : '/estimation/'}
                         variant="light"
                         className={`mt-8 delay-700 ${isMobileMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
                     >
-                        Estimation offerte
+                        {ACTIVITE_SUSPENDUE ? 'Me contacter' : 'Estimation offerte'}
                     </PillButton>
                 </div>
     </>

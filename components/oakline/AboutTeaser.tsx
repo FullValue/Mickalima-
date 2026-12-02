@@ -12,7 +12,7 @@ export const AboutTeaser: React.FC = () => (
         <figure className="relative min-w-0 bg-[#e7e9e5]">
           <img
             src={AGENT_PHOTO}
-            alt="Mickaël Lima Dos Santos, expert immobilier indépendant dans le Pays de Gex"
+            alt="Mickaël Lima Dos Santos, conseiller immobilier dans le Pays de Gex"
             width="800"
             height="1000"
             loading="lazy"
@@ -25,7 +25,7 @@ export const AboutTeaser: React.FC = () => (
           </a>
           <figcaption className="absolute inset-x-5 bottom-5 rounded-[20px] border border-white/25 bg-[#011d41]/45 p-5 text-white backdrop-blur-xl md:inset-x-6 md:bottom-6 md:p-6">
             <p className="font-serif text-2xl tracking-tight md:text-[28px]">Mickaël Lima Dos Santos</p>
-            <p className="mt-2 text-xs leading-relaxed text-white/80">Expert immobilier indépendant<br />Divonne-les-Bains · Pays de Gex</p>
+            <p className="mt-2 text-xs leading-relaxed text-white/80">Conseiller immobilier<br />Divonne-les-Bains · Pays de Gex</p>
           </figcaption>
         </figure>
 

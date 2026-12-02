@@ -39,7 +39,7 @@ const ESTIMATION_SCHEMA = [
         name: 'Estimation immobilière gratuite dans le Pays de Gex',
         serviceType: 'Estimation immobilière',
         provider: {
-            '@type': 'RealEstateAgent',
+            '@type': 'ProfessionalService',
             name: 'Mickaël Lima',
             url: 'https://mickael-lima.immo',
             telephone: '+33769313502',
@@ -148,7 +148,7 @@ export const Estimation: React.FC = () => {
                         <span className="whitespace-nowrap">de <span className="italic">votre bien.</span></span>
                     </m.h1>
                     <p className="mt-7 max-w-xl text-lg leading-relaxed text-gray-500">
-                      Agent immobilier indépendant à Divonne-les-Bains, Mickaël Lima vous rappelle sous 24 h, visite votre maison ou votre appartement et vous remet un avis de valeur argumenté, fondé sur les ventes comparables de votre commune. Gratuit et sans engagement.
+                      Conseiller immobilier à Divonne-les-Bains, Mickaël Lima vous rappelle sous 24 h, visite votre maison ou votre appartement et vous remet un avis de valeur argumenté, fondé sur les ventes comparables de votre commune. Gratuit et sans engagement.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-3">
                       <a href="#formulaire-estimation" className="rounded-full bg-[#011d41] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-textMain">Remplir le formulaire</a>
@@ -342,7 +342,7 @@ export const Estimation: React.FC = () => {
                             </div>
                             <div className="text-center md:text-left text-textMain">
                                 <h4 className="text-2xl font-bold tracking-tight mb-1">Mickaël Lima</h4>
-                                <p className="text-sm font-bold uppercase tracking-widest text-primary mb-4">Agent immobilier indépendant</p>
+                                <p className="text-sm font-bold uppercase tracking-widest text-primary mb-4">Conseiller immobilier</p>
                                 <div className="flex items-center justify-center md:justify-start gap-3 bg-surface border border-gray-100 px-5 py-3 rounded-[10px] w-fit mx-auto md:mx-0 shadow-inner group-hover:bg-primary/5 transition-colors">
                                     <Phone size={18} className="text-primary" />
                                     <span className="font-bold tracking-wide">+33 7 69 31 35 02</span>

@@ -1,3 +1,5 @@
+import { ligneLegale } from '../identiteLegale';
+import { ACTIVITE_SUSPENDUE, TRANSITION_TEXTE, TRANSITION_TITRE } from '../transition';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Linkedin, Mail, Phone } from 'lucide-react';
@@ -125,14 +127,25 @@ export const SiteFooter: React.FC = () => (
     <div className="container mx-auto px-6 py-16 md:py-20">
       {/* Newsletter */}
       <div className="flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-12 lg:flex-row lg:items-center">
-        <h2 className="max-w-md font-serif text-3xl leading-snug tracking-tight md:text-4xl">
-          Recevez les nouveaux biens en avant-première
-        </h2>
-        <NewsletterForm />
+        {ACTIVITE_SUSPENDUE ? (
+          <>
+            <h2 className="max-w-md font-serif text-3xl leading-snug tracking-tight md:text-4xl">
+              {TRANSITION_TITRE}
+            </h2>
+            <p className="max-w-xl text-sm leading-relaxed text-white/75 md:text-base">{TRANSITION_TEXTE}</p>
+          </>
+        ) : (
+          <>
+            <h2 className="max-w-md font-serif text-3xl leading-snug tracking-tight md:text-4xl">
+              Recevez les nouveaux biens en avant-première
+            </h2>
+            <NewsletterForm />
+          </>
+        )}
       </div>
 
       {/* Colonnes */}
-      <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <div className={`grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 ${ACTIVITE_SUSPENDUE ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} lg:gap-8`}>
         {/* Marque */}
         <div>
           <Link to="/" aria-label="Mickaël Lima: Accueil" className="inline-block">
@@ -148,7 +161,7 @@ export const SiteFooter: React.FC = () => (
             />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">
-            Expert immobilier dans le Pays de Gex et le bassin genevois. Vente,
+            Conseiller immobilier dans le Pays de Gex et le bassin genevois. Vente,
             estimation et accompagnement des vendeurs comme des acquéreurs
             frontaliers.
           </p>
@@ -206,6 +219,7 @@ export const SiteFooter: React.FC = () => (
         </nav>
 
         {/* Services */}
+        {!ACTIVITE_SUSPENDUE && (
         <nav aria-label="Services">
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
             Services
@@ -223,6 +237,7 @@ export const SiteFooter: React.FC = () => (
             ))}
           </ul>
         </nav>
+        )}
 
         {/* Contact + Légal */}
         <div>
@@ -267,6 +282,7 @@ export const SiteFooter: React.FC = () => (
 
       {/* Barre basse */}
       <div className="pt-6 text-center text-sm text-white/55">
+        <p className="mx-auto mb-2 max-w-3xl text-xs leading-relaxed text-white/50">{ligneLegale()}</p>
         <p>© 2026 Mickaël Lima. Tous droits réservés.</p>
       </div>
     </div>

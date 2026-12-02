@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE, TRANSITION_TEXTE } from './transition';
 import React from 'react';
 import {
     Calculator,
@@ -205,16 +206,18 @@ export const Partners: React.FC = () => {
                         </Reveal>
                         <Reveal delay={0.16}>
                             <p className="mx-auto mt-8 max-w-2xl leading-relaxed text-gray-500 md:text-lg">
-                                Estimation gratuite et confidentielle,
+                                {ACTIVITE_SUSPENDUE ? TRANSITION_TEXTE : <>Estimation gratuite et confidentielle,
                                 déplacement sur site inclus. Un projet dans le
-                                Pays de Gex&nbsp;? Parlons-en.
+                                Pays de Gex&nbsp;? Parlons-en.</>}
                             </p>
                         </Reveal>
                         <Reveal delay={0.24}>
                             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                                {!ACTIVITE_SUSPENDUE && (
                                 <PillButton to="/estimation/" variant="solid" arrow>
                                     Estimer mon bien
                                 </PillButton>
+                                )}
                                 <PillButton to="/contact/" variant="ghost">
                                     Me contacter
                                 </PillButton>

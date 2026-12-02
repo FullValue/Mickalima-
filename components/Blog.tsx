@@ -1,3 +1,4 @@
+import { ACTIVITE_SUSPENDUE } from './transition';
 import React from 'react';
 import { BLOG_POSTS, IMAGES } from '../constants';
 import { SEO } from './SEO';
@@ -11,7 +12,7 @@ const BLOG_SCHEMA = {
     name: 'Blog immobilier Pays de Gex: Mickaël Lima',
     url: 'https://mickael-lima.immo/blog/',
     description:
-        'Conseils immobiliers, prix du marché et actualités du Pays de Gex par Mickaël Lima, expert immobilier.',
+        'Conseils immobiliers, prix du marché et actualités du Pays de Gex par Mickaël Lima, conseiller immobilier.',
     author: {
         '@type': 'Person',
         name: 'Mickaël Lima',
@@ -53,7 +54,7 @@ export const Blog: React.FC = () => {
                     </p>
                     </Reveal>
                     <Reveal delay={0.24}>
-                        <PillButton to="/estimation/" variant="solid" arrow>Solliciter une analyse</PillButton>
+                        {ACTIVITE_SUSPENDUE ? <PillButton to="/contact/" variant="solid" arrow>Me contacter</PillButton> : <PillButton to="/estimation/" variant="solid" arrow>Solliciter une analyse</PillButton>}
                     </Reveal>
                 </div>
 
