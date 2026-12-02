@@ -9,7 +9,17 @@
       "permanent": false
     },
     {
+      "source": "/nos-biens/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/nos-biens/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/nos-biens/:path*/",
       "destination": "/",
       "permanent": false
     },
@@ -90,15 +100,6 @@
     },
     {
       "source": "/images/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
-      "source": "/video/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

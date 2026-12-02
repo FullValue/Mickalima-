@@ -35,7 +35,7 @@ console.log(`${count} images converties : ${(before / 1048576).toFixed(1)} Mo â†
 
 // Vignettes 800 px des photos de couverture (cartes de la page d'accueil et de /nos-biens)
 let thumbs = 0;
-for (const file of walk(path.join(dir, 'biens'))) {
+for (const file of existsSync(path.join(dir, 'biens')) ? walk(path.join(dir, 'biens')) : []) {
   if (!/[\\/]01\.(jpe?g|png)$/i.test(file)) continue;
   const out = file.replace(/\.(jpe?g|png)$/i, '-800.webp');
   if (existsSync(out)) continue;

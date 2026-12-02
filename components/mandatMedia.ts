@@ -3,10 +3,16 @@ export interface PropertyPhoto {
   alt: string;
   caption?: string;
   position?: string;
+  key?: string;
 }
 
+export const PLACEHOLDER_SRC = '/images/placeholder-mickael-lima.webp';
+export const PLACEHOLDER_PORTRAIT_SRC = '/images/placeholder-mickael-lima-portrait.webp';
+const PLACEHOLDER_ALT = 'Mickaël Lima, immobilier Pays de Gex';
+
 const photo = (name: string, alt: string, caption?: string, position?: string): PropertyPhoto => ({
-  src: `/images/mandats/${name}.webp`, alt, caption, position,
+  // Photos d'origine retirées le 02/12/2026 : visuel neutre au logo Mickaël Lima.
+  src: PLACEHOLDER_SRC, alt: PLACEHOLDER_ALT, caption, position, key: name,
 });
 
 const PHOTOS = {
@@ -32,7 +38,8 @@ const PHOTOS = {
 };
 
 export const SIGNATURE_PHOTOS = [PHOTOS.villa, PHOTOS.kitchen, PHOTOS.balcony, PHOTOS.dusk];
-export const SIGNATURE_POTENTIAL_PHOTOS = [PHOTOS.bedroom, PHOTOS.living, PHOTOS.office, PHOTOS.woodLiving];
+// Logo placé en haut : le texte de cette carte occupe le centre du visuel.
+export const SIGNATURE_POTENTIAL_PHOTOS = [PHOTOS.bedroom, PHOTOS.living, PHOTOS.office, PHOTOS.woodLiving].map((p) => ({ ...p, src: '/images/placeholder-mickael-lima-haut.webp' }));
 export const EXCLUSIVE_PHOTOS = [PHOTOS.dusk, PHOTOS.aerial, PHOTOS.dining, PHOTOS.patio, PHOTOS.attic];
 export const CLIENT_PHOTO_COLUMNS = [
   [PHOTOS.villa, PHOTOS.kitchen, PHOTOS.gardenRoom, PHOTOS.woodBath, PHOTOS.lounge],

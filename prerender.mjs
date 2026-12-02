@@ -17,14 +17,6 @@ const COMMUNES = [
   'crozet',
 ];
 
-// Fiches publiées : biens vendus uniquement (voir PUBLIER_BIENS_EN_VENTE dans components/biensData.ts)
-const BIEN_SLUGS = [
-  'maison-individuelle-5-pieces-echenevex-01170',
-  'appartement-t3-3-pieces-cessy-01170',
-  'maison-individuelle-7-pieces-cessy-01170',
-  'maison-mitoyenne-2-cotes-4-pieces-gex-01170',
-];
-
 const BLOG_SLUGS = [
   'prix-m2-pays-de-gex-2026',
   'immobilier-frontalier-pays-de-gex',
@@ -52,7 +44,6 @@ const ROUTES = [
   '/prix-immobilier/pays-de-gex',
   '/404',
   ...BLOG_SLUGS.map(s => `/blog/${s}`),
-  // Pages biens masquées le 02/12/2026 : ...BIEN_SLUGS.map(s => `/nos-biens/${s}`), et '/nos-biens'
   ...COMMUNES.map(c => `/${c}/estimation-immobiliere`),
   ...COMMUNES.map(c => `/prix-immobilier/${c}`),
   ...COMMUNES.map(c => `/frontalier/${c}`),

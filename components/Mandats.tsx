@@ -16,7 +16,7 @@ import { SEO } from './SEO';
 import { SignatureMediaBento, SignatureVideoCarousel } from './SignatureMediaBento';
 import { SIGNATURE_VIDEOS } from './signatureVideos';
 import { PropertyPhotoStory } from './PropertyPhotoStory';
-import { EXCLUSIVE_PHOTOS } from './mandatMedia';
+import { EXCLUSIVE_PHOTOS, PLACEHOLDER_PORTRAIT_SRC } from './mandatMedia';
 import { SignatureClientGallery } from './SignatureClientGallery';
 import { ExclusifClosingSection } from './ExclusifClosingSection';
 import { IMAGES } from '../constants';
@@ -97,13 +97,13 @@ const MANDAT_EXCLUSIF_SCHEMA = {
   },
 };
 
-const EXCLUSIVE_VIDEOS = [SIGNATURE_VIDEOS[3], SIGNATURE_VIDEOS[1], SIGNATURE_VIDEOS[0]];
+const EXCLUSIVE_VIDEOS = SIGNATURE_VIDEOS;
 
 const PORTAIL_LOGOS = [
-  { src: '/images/seloger.png', alt: 'SeLoger', href: 'https://www.seloger.com/professionnels-immobilier/2bccyjgnD7SN5UJ1TfrRMy', title: 'Mickaël Lima sur SeLoger' },
-  { src: '/images/leboncoin.png', alt: 'Leboncoin', href: 'https://www.leboncoin.fr/boutique/7395512/', title: 'Mickaël Lima sur Leboncoin' },
+  { src: '/images/seloger.png', alt: 'SeLoger', href: 'https://www.seloger.com/', title: 'Mickaël Lima sur SeLoger' },
+  { src: '/images/leboncoin.png', alt: 'Leboncoin', href: 'https://www.leboncoin.fr/', title: 'Mickaël Lima sur Leboncoin' },
   { src: '/images/bienici-logo.svg', alt: 'BienIci', href: 'https://www.bienici.com/', title: 'Mickaël Lima sur BienIci' },
-  { src: '/images/logo_logicimmo.png', alt: 'LogicImmo', href: 'https://www.logic-immo.com/agences-immobilieres/2bccyjgnD7SN5UJ1TfrRMy', title: 'Mickaël Lima sur Logic-Immo' },
+  { src: '/images/logo_logicimmo.png', alt: 'LogicImmo', href: 'https://www.logic-immo.com/', title: 'Mickaël Lima sur Logic-Immo' },
   { src: '/images/lefigaroimmo.png', alt: 'Figaro', href: 'https://immobilier.lefigaro.fr/', title: 'Mickaël Lima sur Figaro Immobilier' },
   { src: '/images/logoluxuryestate.png', alt: 'LuxuryEstate', href: 'https://www.luxuryestate.com/', title: 'Mickaël Lima sur Luxury Estate' },
 ];
@@ -122,11 +122,11 @@ const BlockTitle: React.FC<{ icon: React.ReactNode; children: React.ReactNode }>
 /* Aperçus des formats courts, sans fausse commande de lecture. */
 const VerticalTiles: React.FC = () => (
   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }} className="sv-grid-3">
-    {SIGNATURE_VIDEOS.slice(1).map((video) => (
-      <div key={video.id} className="sv-media" style={{ position: 'relative', aspectRatio: '9 / 16', borderRadius: 8, overflow: 'hidden' }}>
+    {[0, 1, 2].map((i) => (
+      <div key={i} className="sv-media" style={{ position: 'relative', aspectRatio: '9 / 16', borderRadius: 8, overflow: 'hidden' }}>
         <img
-          src={video.poster}
-          alt={`Aperçu du film de présentation à ${video.location}`}
+          src={PLACEHOLDER_PORTRAIT_SRC}
+          alt="Mickaël Lima, immobilier Pays de Gex"
           loading="lazy"
           decoding="async"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
@@ -137,7 +137,7 @@ const VerticalTiles: React.FC = () => (
         />
         <div style={{ position: 'absolute', bottom: 16, left: 16, right: 16, color: '#fff' }}>
           <span style={{ display: 'block', fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5 }}>
-            {video.location.split(' · ')[0]}<span style={{ display: 'block', marginTop: 6, fontSize: 10, fontWeight: 400, letterSpacing: '.08em', opacity: .75 }}>Format vertical</span>
+            Pays de Gex<span style={{ display: 'block', marginTop: 6, fontSize: 10, fontWeight: 400, letterSpacing: '.08em', opacity: .75 }}>Format vertical</span>
           </span>
         </div>
       </div>

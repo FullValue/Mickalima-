@@ -73,6 +73,9 @@ export const SignatureVideoCarousel: React.FC<{ videos?: SignatureVideo[] }> = (
       }
     }}>
       <div className="signature-film-screen" role="group" aria-roledescription="diapositive" aria-label={`${currentIndex + 1} sur ${videos.length} : ${current.title}`}>
+        {!current.src ? (
+          <img src={current.poster} alt="Mickaël Lima, immobilier Pays de Gex" loading="lazy" decoding="async" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        ) : (<>
         <video
           key={current.id}
           ref={player}
@@ -139,6 +142,7 @@ export const SignatureVideoCarousel: React.FC<{ videos?: SignatureVideo[] }> = (
             <button type="button" onClick={play}>Réessayer la lecture</button>
           </div>
         )}
+        </>)}
       </div>
     </div>
   );

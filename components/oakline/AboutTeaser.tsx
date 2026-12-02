@@ -50,8 +50,8 @@ export const AboutTeaser: React.FC = () => (
                 <dd className="order-1 font-accent text-[42px] leading-none md:text-5xl"><span className="mb-2 block font-sans text-xs font-medium text-[#637080]">Plus de</span>8 ans</dd>
               </div>
               <div className="flex flex-col border-l border-[#011d41]/15 pl-6">
-                <dt className="order-2 mt-3 text-xs leading-relaxed text-[#637080]">ventes réalisées en cinq ans</dt>
-                <dd className="order-1 font-accent text-[42px] leading-none md:text-5xl">240+</dd>
+                <dt className="order-2 mt-3 text-xs leading-relaxed text-[#637080]">avis Google, note 5/5</dt>
+                <dd className="order-1 font-accent text-[42px] leading-none md:text-5xl">{GOOGLE_REVIEWS_COUNT}</dd>
               </div>
             </dl>
             <div className="mt-9 flex flex-wrap gap-3">

@@ -41,7 +41,6 @@ import { SiteFooter } from './components/oakline/SiteFooter';
 import { FooterReveal } from './components/FooterReveal';
 import { WhatsAppButton } from './components/oakline/WhatsAppButton';
 import { CookieConsent } from './components/CookieConsent';
-import { FloatingVideo } from './components/oakline/FloatingVideo';
 
 const HOMEPAGE_SCHEMA = [
   {
@@ -97,7 +96,7 @@ const HOMEPAGE_SCHEMA = [
       '@type': 'Person',
       name: 'Mickaël Lima Dos Santos',
       jobTitle: 'Agent immobilier indépendant',
-      description: "Plus de 8 ans d'expérience en promotion immobilière et prospection foncière dans le Pays de Gex (plus de 240 ventes sur les 5 dernières années)",
+      description: "Plus de 8 ans d'expérience en promotion immobilière et prospection foncière dans le Pays de Gex",
       telephone: '+33769313502',
       email: 'mickainvest@gmail.com',
     },
@@ -107,8 +106,6 @@ const HOMEPAGE_SCHEMA = [
     sameAs: [
       'https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/',
       'https://share.google/fvsAyaT6pI2059MZF',
-      'https://www.instagram.com/mickael_lagenceimmo/',
-      'https://www.tiktok.com/@mickalimalagenceimmo',
       'https://www.facebook.com/profile.php?id=61560497586921',
     ],
   },
@@ -170,7 +167,6 @@ export const AppContent: React.FC = () => {
     <Preloader />
     <WhatsAppButton />
     <CookieConsent />
-    {location.pathname === '/' && <FloatingVideo />}
     <div className="viewport-bottom-blur" aria-hidden="true" />
     <Navbar />
     <div className="isolate font-sans text-textMain antialiased flex flex-col min-h-screen">

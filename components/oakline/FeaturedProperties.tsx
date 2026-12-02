@@ -8,13 +8,7 @@ import { PillButton, Reveal, SectionHeader } from './primitives';
 
 const FEATURED = BIENS.filter((bien) => bien.status === 'À vendre').slice(0, 6);
 
-const FEATURED_DESCRIPTIONS: Record<string, string> = {
-  VM976: 'Une maison contemporaine ouverte sur le Léman et le Mont-Blanc à Grilly.',
-  VM1043: 'Une propriété de caractère à découvrir à Grilly.',
-  VM560: 'Une maison contemporaine avec vue sur les Alpes à Crozet.',
-  VM1126: 'Une maison lumineuse avec appartement indépendant à Divonne-les-Bains.',
-  VM615: 'Une maison contemporaine avec trois suites au pied du Jura à Péron.',
-};
+const FEATURED_DESCRIPTIONS: Record<string, string> = {};
 
 /** Section masquée tant qu'aucun bien à vendre n'est publié (voir biensData.ts). */
 export const FeaturedProperties: React.FC = () => (FEATURED.length ? <FeaturedCarousel /> : null);

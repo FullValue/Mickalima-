@@ -20,7 +20,7 @@ const PORTALS = [
     width: 1600,
     height: 520,
     alt: 'Leboncoin',
-    href: 'https://www.leboncoin.fr/boutique/7395512/',
+    href: 'https://www.leboncoin.fr/',
     title: 'Mickaël Lima sur Leboncoin',
   },
   {
@@ -36,7 +36,7 @@ const PORTALS = [
     width: 600,
     height: 309,
     alt: 'LogicImmo',
-    href: 'https://www.logic-immo.com/agences-immobilieres/2bccyjgnD7SN5UJ1TfrRMy',
+    href: 'https://www.logic-immo.com/',
     title: 'Mickaël Lima sur Logic-Immo',
   },
   {

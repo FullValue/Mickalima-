@@ -69,7 +69,7 @@ export const PropertyPhotoStory: React.FC<{
       }}>
       <div className="property-photo-story-images">
         {photos.map((photo, index) => (
-          <img key={photo.src} src={photo.src} alt={index === active ? photo.alt : ''} aria-hidden={index !== active}
+          <img key={index} src={photo.src} alt={index === active ? photo.alt : ''} aria-hidden={index !== active}
             loading="lazy" decoding="async" width="1400" height="1050" data-active={index === active}
             style={{ objectPosition: photo.position }} />
         ))}
@@ -78,7 +78,7 @@ export const PropertyPhotoStory: React.FC<{
       <div className="property-photo-story-top">
         <div className="property-photo-story-segments" aria-label="Choisir une photographie">
           {photos.map((photo, index) => (
-            <button type="button" key={photo.src} aria-label={`Photographie ${index + 1} : ${photo.alt}`}
+            <button type="button" key={index} aria-label={`Photographie ${index + 1} : ${photo.alt}`}
               aria-current={active === index ? 'true' : undefined} onClick={() => select(index)}>
               <span><span style={{ transform: `scaleX(${index < active ? 1 : index === active ? progress : 0})` }} /></span>
             </button>

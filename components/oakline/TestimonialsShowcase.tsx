@@ -86,12 +86,6 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'lamia hdidi',
     context: 'Vente immobilière',
   },
-  {
-    quote:
-      `Je remercie Mickael de l’agence pour son accompagnement exceptionnel. Il est très bien équipé en matériel photo et vidéo, ce qui a permis de mettre en valeur notre appartement dans les règles de l’art. Le suivi a été sérieux, professionnel et rassurant du début à la fin. Nous recommandons vivement ses services !`,
-    name: 'Julien D',
-    context: 'Vente d’un appartement',
-  },
 ];
 
 const Stars: React.FC<{ className?: string }> = ({ className = '' }) => (

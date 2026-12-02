@@ -25,7 +25,7 @@ export const SignatureClientGallery: React.FC = () => {
               {[0, 1].map(copy => (
                 <div className="signature-gallery-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
                   {photos.map((photo, index) => (
-                    <figure className="signature-gallery-photo" key={photo.src} data-shape={index % 2 === 0 ? 'portrait' : 'landscape'}>
+                    <figure className="signature-gallery-photo" key={index} data-shape={index % 2 === 0 ? 'portrait' : 'landscape'}>
                       <img src={photo.src} alt={copy === 1 ? '' : photo.alt} width="800" height="600" loading="lazy" decoding="async" />
                     </figure>
                   ))}

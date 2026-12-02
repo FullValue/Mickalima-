@@ -8,14 +8,10 @@ export const COVER_SIZES = '(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 1
 
 type LogoArea = { x: number; y: number; width: number; height: number };
 
-const LEFT_CORNER_LOGOS = new Set([
-  'VA2352', 'VA2424', 'VM560', 'VM760', 'VM835', 'VM902',
-]);
-const LOWER_CENTER_LOGOS = new Set([
-  'VA2539', 'VM1022', 'VM1043', 'VM1063', 'VM1093', 'VM1126', 'VM1140',
-  'VM615', 'VM920', 'VM976', 'VM990', 'VT093', 'VT095',
-]);
-const SQUARE_PHOTOS = new Set(['VM1063', 'VM1093', 'VM1126', 'VM1140']);
+// Plus aucune photo de bien publiée (02/12/2026) : listes vidées.
+const LEFT_CORNER_LOGOS = new Set<string>();
+const LOWER_CENTER_LOGOS = new Set<string>();
+const SQUARE_PHOTOS = new Set<string>();
 
 const logoArea = (src: string): LogoArea | null => {
   const ref = src.match(/\/images\/biens\/([^/]+)\//)?.[1];

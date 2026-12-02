@@ -177,10 +177,10 @@ export const Problematic: React.FC = () => (
 
 /* DESIGN 4: FEATURED LISTING / STATS (Visibility) */
 const portalLogos = [
-    { src: '/images/seloger.png', alt: 'SeLoger', href: 'https://www.seloger.com/professionnels-immobilier/2bccyjgnD7SN5UJ1TfrRMy', title: 'Mickaël Lima sur SeLoger' },
-    { src: '/images/leboncoin.png', alt: 'Leboncoin', href: 'https://www.leboncoin.fr/boutique/7395512/', title: 'Mickaël Lima sur Leboncoin' },
+    { src: '/images/seloger.png', alt: 'SeLoger', href: 'https://www.seloger.com/', title: 'Mickaël Lima sur SeLoger' },
+    { src: '/images/leboncoin.png', alt: 'Leboncoin', href: 'https://www.leboncoin.fr/', title: 'Mickaël Lima sur Leboncoin' },
     { src: '/images/bienici-logo.svg', alt: 'BienIci', href: 'https://www.bienici.com/', title: 'Mickaël Lima sur BienIci' },
-    { src: '/images/logo_logicimmo.png', alt: 'LogicImmo', href: 'https://www.logic-immo.com/agences-immobilieres/2bccyjgnD7SN5UJ1TfrRMy', title: 'Mickaël Lima sur Logic-Immo' },
+    { src: '/images/logo_logicimmo.png', alt: 'LogicImmo', href: 'https://www.logic-immo.com/', title: 'Mickaël Lima sur Logic-Immo' },
     { src: '/images/lefigaroimmo.png', alt: 'Figaro Immobilier', href: 'https://immobilier.lefigaro.fr/', title: 'Mickaël Lima sur Figaro Immobilier' },
     { src: '/images/logoluxuryestate.png', alt: 'Luxury Estate', href: 'https://www.luxuryestate.com/', title: 'Mickaël Lima sur Luxury Estate' },
 ];
@@ -212,18 +212,7 @@ export const Visibility: React.FC = () => {
                         className="lg:col-span-6 w-full relative aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[640px] rounded-[10px] overflow-hidden group border border-gray-100 bg-primary/10 cursor-pointer"
                         onClick={() => videoRef.current?.play().catch(() => {})}
                     >
-                        <video
-                            ref={videoRef}
-                            muted
-                            loop
-                            playsInline
-                            autoPlay
-                            preload="none"
-                            aria-label="Visibilité Maximale: Vidéo de présentation Villa Grilly"
-                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                        >
-                            <source src="/video/villa-grilly-hero.mp4" type="video/mp4" />
-                        </video>
+                        <img src="/images/placeholder-mickael-lima.webp" alt="Mickaël Lima, immobilier Pays de Gex" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
                         <div className="absolute bottom-0 left-0 right-0 h-2/5 bg-gradient-to-t from-black/85 to-transparent pointer-events-none"></div>
                         <div className="absolute bottom-0 left-0 p-8 lg:p-10 w-full text-white pointer-events-none">
                             <h3 className="text-2xl lg:text-3xl font-bold mb-2 tracking-tight">Visibilité Maximale</h3>
