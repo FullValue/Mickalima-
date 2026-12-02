@@ -31,7 +31,6 @@ const SERVICES_LINKS = [
   { label: 'Mandat Signature', to: '/mandat-signature/' },
   { label: 'Mandat Exclusif', to: '/mandat-exclusif/' },
   { label: 'Estimation offerte', to: '/estimation/' },
-  { label: 'Nos biens', to: '/nos-biens/' },
 ];
 
 const LEGAL_LINKS = [

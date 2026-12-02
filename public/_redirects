@@ -1,3 +1,7 @@
+# Pages biens masquées le 02/12/2026 : tout /nos-biens renvoie vers l'accueil
+/nos-biens  /  302
+/nos-biens/*  /  302
+
 /blog/1  /blog/prix-m2-pays-de-gex-2026  301
 /blog/2  /blog/immobilier-frontalier-pays-de-gex  301
 /blog/3  /blog/mandat-exclusif-vs-mandat-simple  301

@@ -174,8 +174,8 @@ export const WhyUs: React.FC = () => {
             <p className="whyus__label">/ Pourquoi nous ?</p>
             <h2 className="whyus__title">Votre partenaire immobilier de confiance</h2>
           </div>
-          <Link className="whyus__cta" to="/nos-biens/">
-            Voir nos biens
+          <Link className="whyus__cta" to="/estimation/">
+            Estimer mon bien
             <span className="whyus__cta-icon">
               <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M11.998.844 12 .846l-.079.079c-2.74 2.814-2.627 6.666-.78 8.512l-.845.845c-1.52-1.52-2.048-3.92-1.449-6.284L.844 12 0 11.156 8.006 3.15C5.64 3.752 3.236 3.225 1.716 1.704L2.56.86c1.855 1.854 5.735 1.96 8.554-.818L11.154 0Z" fill="#f7f7f7" />

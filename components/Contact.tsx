@@ -9,7 +9,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import { PillButton } from './oakline/primitives';
 import { FORM_FIELD_CLASS } from './formStyles';
 import { TESTIMONIALS, GOOGLE_REVIEWS_URL } from './oakline/TestimonialsShowcase';
-import { BIENS } from './biensData';
+import { BIENS, PAGES_BIENS_VISIBLES } from './biensData';
 import { buildWhatsappUrl } from './oakline/whatsapp';
 import { GOOGLE_REVIEWS_COUNT } from '../constants';
 
@@ -400,8 +400,8 @@ export const Estimation: React.FC = () => {
             </div>
         </section>
 
-        {/* ── Ventes réalisées ── */}
-        <section aria-labelledby="estimation-ventes-title" className="py-20 bg-white border-t border-gray-100">
+        {/* ── Ventes réalisées (masquée avec les pages biens) ── */}
+        {PAGES_BIENS_VISIBLES && <section aria-labelledby="estimation-ventes-title" className="py-20 bg-white border-t border-gray-100">
             <div className="container mx-auto px-6 max-w-5xl">
                 <h2 id="estimation-ventes-title" className="text-3xl md:text-4xl font-medium text-textMain tracking-tight mb-10">
                     Ventes réalisées dans le Pays de Gex
@@ -421,7 +421,7 @@ export const Estimation: React.FC = () => {
                     ))}
                 </div>
             </div>
-        </section>
+        </section>}
 
         {/* ── FAQ ── */}
         <section aria-labelledby="estimation-faq-title" className="py-20 bg-surface border-t border-gray-100">

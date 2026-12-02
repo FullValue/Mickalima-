@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { LazyMotion, domAnimation, AnimatePresence, m } from 'framer-motion';
 import { SEO } from './components/SEO';
 import { GOOGLE_REVIEWS_COUNT } from './constants';
@@ -12,6 +12,7 @@ import { MandatSignature, MandatExclusif } from './components/Mandats';
 import { About } from './components/About';
 import { NosBiens } from './components/NosBiens';
 import { NosBiensDetail } from './components/NosBiensDetail';
+import { PAGES_BIENS_VISIBLES } from './components/biensData';
 import { Partners } from './components/Partners';
 import { Blog } from './components/Blog';
 import { BlogPostPage } from './components/BlogPostPage';
@@ -195,8 +196,8 @@ export const AppContent: React.FC = () => {
           <Route path="/" element={<HomePage />} />
           <Route path="/mandat-signature" element={<MandatSignature />} />
           <Route path="/mandat-exclusif" element={<MandatExclusif />} />
-          <Route path="/nos-biens" element={<NosBiens />} />
-          <Route path="/nos-biens/:slug" element={<NosBiensDetail />} />
+          <Route path="/nos-biens" element={PAGES_BIENS_VISIBLES ? <NosBiens /> : <Navigate to="/" replace />} />
+          <Route path="/nos-biens/:slug" element={PAGES_BIENS_VISIBLES ? <NosBiensDetail /> : <Navigate to="/" replace />} />
           <Route path="/about" element={<About />} />
           <Route path="/partenaires" element={<Partners />} />
           <Route path="/blog" element={<Blog />} />

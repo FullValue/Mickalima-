@@ -4,6 +4,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/nos-biens",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/nos-biens/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/blog/mandat-exclusif-vs-mandat-simple",
       "destination": "/blog/mandat-exclusif-ou-simple-pays-de-gex/",
       "permanent": true
@@ -36,156 +46,6 @@
     {
       "source": "/index.html",
       "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-grilly-01220-vm976",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-grilly-01220-vm976/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-grilly-01220-vm1043",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-grilly-01220-vm1043/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-8-pieces-crozet-01170",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-8-pieces-crozet-01170/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-divonne-les-bains-01220",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-divonne-les-bains-01220/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-peron-01630",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-peron-01630/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-6-pieces-collonges-01550",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-6-pieces-collonges-01550/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-villeneuve-les-maguelone-34750",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-5-pieces-villeneuve-les-maguelone-34750/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/appartement-t4-4-pieces-ferney-voltaire-01210-va2352",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/appartement-t4-4-pieces-ferney-voltaire-01210-va2352/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/appartement-t4-4-pieces-ferney-voltaire-01210-va2539",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/appartement-t4-4-pieces-ferney-voltaire-01210-va2539/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-7-pieces-vetraz-monthoux-74100",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-7-pieces-vetraz-monthoux-74100/",
-      "destination": "/nos-biens/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-7-pieces-sauverny-01220",
-      "destination": "/nos-biens/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/maison-individuelle-7-pieces-sauverny-01220/",
-      "destination": "/nos-biens/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/maison-chalet-3-pieces-evian-les-bains-74500",
-      "destination": "/nos-biens/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/maison-chalet-3-pieces-evian-les-bains-74500/",
-      "destination": "/nos-biens/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/maison-mitoyenne-1-cote-5-pieces-peron-01630",
-      "destination": "/nos-biens/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/maison-mitoyenne-1-cote-5-pieces-peron-01630/",
-      "destination": "/nos-biens/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/terrain-constructible-570-m2-evian-les-bains-74500",
-      "destination": "/nos-biens/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/terrain-constructible-570-m2-evian-les-bains-74500/",
-      "destination": "/nos-biens/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/terrain-constructible-530-m2-evian-les-bains-74500",
-      "destination": "/nos-biens/",
-      "permanent": true
-    },
-    {
-      "source": "/nos-biens/terrain-constructible-530-m2-evian-les-bains-74500/",
-      "destination": "/nos-biens/",
       "permanent": true
     }
   ],

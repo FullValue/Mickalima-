@@ -40,7 +40,6 @@ const BLOG_SLUGS = [
 
 const ROUTES = [
   '/',
-  '/nos-biens',
   '/about',
   '/partenaires',
   '/blog',
@@ -53,7 +52,7 @@ const ROUTES = [
   '/prix-immobilier/pays-de-gex',
   '/404',
   ...BLOG_SLUGS.map(s => `/blog/${s}`),
-  ...BIEN_SLUGS.map(s => `/nos-biens/${s}`),
+  // Pages biens masquées le 02/12/2026 : ...BIEN_SLUGS.map(s => `/nos-biens/${s}`), et '/nos-biens'
   ...COMMUNES.map(c => `/${c}/estimation-immobiliere`),
   ...COMMUNES.map(c => `/prix-immobilier/${c}`),
   ...COMMUNES.map(c => `/frontalier/${c}`),

@@ -13,6 +13,13 @@ import type { NBProperty } from './nosBiensShared';
  * code envoyé aux visiteurs. Pour les republier : ajouter ...BIENS_MASQUES à cette liste,
  * puis remettre leurs URL dans BIEN_SLUGS (prerender.mjs) et dans public/sitemap.xml.
  */
+/**
+ * Pages « Nos biens » masquées le 02/12/2026 (liens retirés, URL redirigées vers l'accueil).
+ * Pour les rétablir : passer à true, puis remettre les routes /nos-biens dans prerender.mjs,
+ * public/sitemap.xml, et retirer les redirections /nos-biens de vercel.json et public/_redirects.
+ */
+export const PAGES_BIENS_VISIBLES = false;
+
 export const BIENS: NBProperty[] = [
   {
     ref: 'VM920',

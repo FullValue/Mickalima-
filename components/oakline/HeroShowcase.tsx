@@ -11,7 +11,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { COMMUNES } from '../../constants';
-import { BIENS } from '../biensData';
+import { BIENS, PAGES_BIENS_VISIBLES } from '../biensData';
 import { EASE, PillButton } from './primitives';
 import { track, trackLead, leadContext } from './tracking';
 import { buildWhatsappUrl, WHATSAPP_PATH } from './whatsapp';
@@ -269,7 +269,7 @@ export const HeroShowcase: React.FC = () => {
                   Choisissez, je vous oriente instantanément.
                 </p>
 
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div className={`mt-6 grid gap-3 ${PAGES_BIENS_VISIBLES ? 'sm:grid-cols-2' : ''}`}>
                   <button
                     type="button"
                     onClick={openEstimation}
@@ -289,6 +289,7 @@ export const HeroShowcase: React.FC = () => {
                     />
                   </button>
 
+                  {PAGES_BIENS_VISIBLES && (
                   <button
                     type="button"
                     onClick={openSearch}
@@ -307,6 +308,7 @@ export const HeroShowcase: React.FC = () => {
                       className="absolute right-4 top-4 text-white/40 transition-all duration-300 group-hover:rotate-45 group-hover:text-white"
                     />
                   </button>
+                  )}
                 </div>
               </m.div>
             )}
