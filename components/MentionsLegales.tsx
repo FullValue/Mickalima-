@@ -45,7 +45,7 @@ export const MentionsLegales: React.FC = () => {
                 <Item label="Nom">{IDENTITE.nom}</Item>
                 <Item label="Qualité">{IDENTITE.qualite} (agent commercial au sens de l'article 4 de la loi n° 70-9 du 2 janvier 1970, dite loi Hoguet)</Item>
                 {rsac && <Item label="Immatriculation">{rsac.charAt(0).toUpperCase() + rsac.slice(1)}</Item>}
-                {IDENTITE.siren && <Item label="SIREN">{IDENTITE.siren}</Item>}
+                {IDENTITE.siret && <Item label="SIRET">{IDENTITE.siret}</Item>}
                 <Item label="Adresse">{IDENTITE.adresse}</Item>
                 <Item label="Téléphone"><a href={IDENTITE.telephoneHref} className="text-primary hover:underline">{IDENTITE.telephone}</a></Item>
                 <Item label="Email"><a href={`mailto:${IDENTITE.email}`} className="text-primary hover:underline">{IDENTITE.email}</a></Item>
