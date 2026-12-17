@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { SEO } from './SEO';
+import { PillButton } from './oakline/primitives';
 import { T, ListingCard } from './nosBiensShared';
 import { BIENS } from './biensData';
 import { PropertyLogoBlur } from './propertyPhotoBlur';
@@ -117,11 +118,12 @@ export const NosBiens: React.FC = () => {
       <SEO
         title={HAS_EN_VENTE
           ? 'Nos Biens à Vendre: Pays de Gex & Bassin Genevois | Mickaël Lima'
-          : 'Biens vendus récemment: Pays de Gex | Mickaël Lima'}
+          : BIENS.length > 0 ? 'Biens vendus récemment: Pays de Gex | Mickaël Lima' : 'Nos biens : Pays de Gex | Mickaël Lima, iad France'}
         description={HAS_EN_VENTE
           ? 'Maisons, appartements et terrains à vendre dans le Pays de Gex et alentours : Grilly, Divonne-les-Bains, Ferney-Voltaire, Crozet, Péron… Photos, détails et visites avec Mickaël Lima.'
-          : 'Maisons et appartements vendus récemment dans le Pays de Gex (Cessy, Gex, Échenevex) avec l’accompagnement de Mickaël Lima.'}
+          : BIENS.length === 0 ? 'Les prochains biens confiés à Mickaël Lima, agent commercial immobilier iad France dans le Pays de Gex.' : 'Maisons et appartements vendus récemment dans le Pays de Gex (Cessy, Gex, Échenevex) avec l’accompagnement de Mickaël Lima.'}
         canonical="/nos-biens"
+        noindex={BIENS.length === 0}
         schema={NOSBIENS_SCHEMA}
       />
 
@@ -168,7 +170,7 @@ export const NosBiens: React.FC = () => {
             </h1>
             <p style={{ fontSize: 18, lineHeight: '1.6em', color: 'rgba(255,255,255,0.92)', maxWidth: 480 }}>
               Maisons, appartements et terrains dans le Pays de Gex et le bassin genevois,
-              sélectionnés et accompagnés par votre agent.
+              accompagnés par Mickaël Lima, agent commercial immobilier iad France.
             </p>
           </div>
         </section>
@@ -266,6 +268,24 @@ export const NosBiens: React.FC = () => {
             </div>
           </div>
         </section>
+        )}
+
+        {/* ===== Aucun bien publié ===== */}
+        {BIENS.length === 0 && (
+          <section style={{ maxWidth: 1300, margin: '0 auto', padding: '70px 30px 30px' }}>
+            <div style={{ background: '#fff', borderRadius: 10, padding: '64px 24px', textAlign: 'center' }}>
+              <h2 style={{ fontFamily: T.heading, fontWeight: 400, fontSize: 'clamp(26px, 3vw, 38px)', lineHeight: '1.15em', marginBottom: 14 }}>
+                Les prochains biens arrivent
+              </h2>
+              <p style={{ fontSize: 16, lineHeight: '1.6em', color: T.muted, maxWidth: 560, margin: '0 auto 28px' }}>
+                Vous cherchez une maison ou un appartement dans le Pays de Gex ? Décrivez-moi votre projet. Vous vendez ? Votre bien peut être le premier présenté ici.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
+                <PillButton to="/contact/">Décrire ma recherche</PillButton>
+                <PillButton to="/estimation/" variant="ghost">Estimer mon bien</PillButton>
+              </div>
+            </div>
+          </section>
         )}
 
         {/* ===== Vendus récemment ===== */}

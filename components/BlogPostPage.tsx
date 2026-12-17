@@ -152,7 +152,7 @@ export const BlogPostPage: React.FC = () => {
                     <img src={IMAGES.heroAgent} alt="Mickaël Lima" className="w-full h-full object-cover" />
                   </div>
                   <p className="font-serif text-xl leading-tight text-[#011d41]">Mickaël Lima</p>
-                  <p className="mb-4 mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#011d41]/65">Conseiller immobilier</p>
+                  <p className="mb-4 mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#011d41]/65">Agent commercial immobilier · iad France</p>
                   <p className="hidden text-sm leading-relaxed text-gray-500 lg:block">
                     Analyses du marché immobilier gessien et conseils adaptés à chaque projet.
                   </p>

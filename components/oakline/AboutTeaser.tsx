@@ -25,7 +25,7 @@ export const AboutTeaser: React.FC = () => (
           </a>
           <figcaption className="absolute inset-x-5 bottom-5 rounded-[20px] border border-white/25 bg-[#011d41]/45 p-5 text-white backdrop-blur-xl md:inset-x-6 md:bottom-6 md:p-6">
             <p className="font-serif text-2xl tracking-tight md:text-[28px]">Mickaël Lima Dos Santos</p>
-            <p className="mt-2 text-xs leading-relaxed text-white/80">Conseiller immobilier<br />Divonne-les-Bains · Pays de Gex</p>
+            <p className="mt-2 text-xs leading-relaxed text-white/80">Agent commercial immobilier · iad France<br />Divonne-les-Bains · Pays de Gex</p>
           </figcaption>
         </figure>
 
@@ -50,8 +50,8 @@ export const AboutTeaser: React.FC = () => (
                 <dd className="order-1 font-accent text-[42px] leading-none md:text-5xl"><span className="mb-2 block font-sans text-xs font-medium text-[#637080]">Plus de</span>8 ans</dd>
               </div>
               <div className="flex flex-col border-l border-[#011d41]/15 pl-6">
-                <dt className="order-2 mt-3 text-xs leading-relaxed text-[#637080]">avis Google, note 5/5</dt>
-                <dd className="order-1 font-accent text-[42px] leading-none md:text-5xl">{GOOGLE_REVIEWS_COUNT}</dd>
+                <dt className="order-2 mt-3 text-xs leading-relaxed text-[#637080]">ventes réalisées en cinq ans, avant iad France</dt>
+                <dd className="order-1 font-accent text-[42px] leading-none md:text-5xl">240+</dd>
               </div>
             </dl>
             <div className="mt-9 flex flex-wrap gap-3">

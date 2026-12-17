@@ -2,7 +2,7 @@ import { ACTIVITE_SUSPENDUE } from './transition';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { BIENS, PAGES_BIENS_VISIBLES } from './biensData';
+import { BIENS } from './biensData';
 
 type Current = 'immobilier' | 'prix' | 'frontalier';
 
@@ -22,7 +22,7 @@ export const CommuneLinks: React.FC<CommuneLinksProps> = ({ slug, name, current 
     { key: 'prix', to: `/prix-immobilier/${slug}/`, label: `Prix au m² à ${name}`, sub: 'Médianes DVF des maisons et appartements' },
     { key: 'frontalier', to: `/frontalier/${slug}/`, label: `Vivre à ${name} en travaillant à Genève`, sub: 'Trajets, prix et points à vérifier' },
   ];
-  const ventes = !PAGES_BIENS_VISIBLES ? [] : BIENS.filter(
+  const ventes = BIENS.filter(
     (b) => b.status === 'Vendu' && b.city.localeCompare(name, 'fr', { sensitivity: 'base' }) === 0,
   );
 

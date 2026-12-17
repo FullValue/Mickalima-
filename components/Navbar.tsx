@@ -18,6 +18,7 @@ import { PillButton } from './oakline/primitives';
 const SCROLL_THRESHOLD = 120;
 
 const DESKTOP_LINKS = [
+  { label: 'Nos Biens', to: '/nos-biens/' },
   { label: 'À Propos', to: '/about/' },
   { label: 'Partenaires', to: '/partenaires/' },
   { label: 'Guides', to: '/blog/' },
@@ -261,6 +262,7 @@ export const Navbar: React.FC = () => {
                         )}
 
                         {[
+                            { label: 'Nos Biens', to: '/nos-biens/', delay: 'delay-300' },
                             { label: 'À Propos', to: '/about/', delay: 'delay-300' },
                             { label: 'Partenaires', to: '/partenaires/', delay: 'delay-400' },
                             { label: 'Guides', to: '/blog/', delay: 'delay-500' },

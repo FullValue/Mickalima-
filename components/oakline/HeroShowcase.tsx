@@ -12,7 +12,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { COMMUNES } from '../../constants';
-import { BIENS, PAGES_BIENS_VISIBLES } from '../biensData';
+import { BIENS } from '../biensData';
 import { EASE, PillButton } from './primitives';
 import { track, trackLead, leadContext } from './tracking';
 import { buildWhatsappUrl, WHATSAPP_PATH } from './whatsapp';
@@ -228,7 +228,7 @@ export const HeroShowcase: React.FC = () => {
           className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] backdrop-blur-sm"
         >
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white/70" />
-          Conseiller immobilier · Pays de Gex
+          Agent commercial immobilier · iad France
         </m.p>
 
         <h1 className="max-w-5xl font-serif text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
@@ -280,7 +280,7 @@ export const HeroShowcase: React.FC = () => {
                   Choisissez, je vous oriente instantanément.
                 </p>
 
-                <div className={`mt-6 grid gap-3 ${PAGES_BIENS_VISIBLES ? 'sm:grid-cols-2' : ''}`}>
+                <div className={`mt-6 grid gap-3 ${BIENS.length > 0 ? 'sm:grid-cols-2' : ''}`}>
                   <button
                     type="button"
                     onClick={openEstimation}
@@ -300,7 +300,7 @@ export const HeroShowcase: React.FC = () => {
                     />
                   </button>
 
-                  {PAGES_BIENS_VISIBLES && (
+                  {BIENS.length > 0 && (
                   <button
                     type="button"
                     onClick={openSearch}

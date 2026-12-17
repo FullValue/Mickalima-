@@ -13,6 +13,7 @@ export const GOOGLE_REVIEWS_COUNT = 31;
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Accueil', path: '/' },
   { label: 'Services & Mandats', path: '/mandats' },
+  { label: 'Nos Biens', path: '/nos-biens/' },
   { label: 'À Propos', path: '/about/' },
   { label: 'Partenaires', path: '/partenaires/' },
   { label: 'Guides', path: '/blog/' },

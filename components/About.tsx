@@ -1,3 +1,4 @@
+import { IDENTITE } from './identiteLegale';
 import { ACTIVITE_SUSPENDUE, TRANSITION_TEXTE } from './transition';
 import React from 'react';
 import { Star, ArrowDown, SearchCheck, Camera, Handshake } from 'lucide-react';
@@ -23,7 +24,7 @@ const ABOUT_SCHEMA = {
   },
   areaServed: 'Pays de Gex',
   description:
-    'Conseiller immobilier spécialisé dans le marché franco-suisse du Pays de Gex. Plus de 8 ans d’expérience.',
+    'Agent commercial immobilier du réseau iad France, spécialisé dans le marché franco-suisse du Pays de Gex. Plus de 8 ans d’expérience.',
   knowsAbout: [
     'Immobilier Pays de Gex',
     'Marché frontalier franco-suisse',
@@ -32,11 +33,14 @@ const ABOUT_SCHEMA = {
   sameAs: [
     'https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/',
     'https://share.google/fvsAyaT6pI2059MZF',
+    IDENTITE.ficheIad,
   ],
+  affiliation: { '@type': 'Organization', name: 'iad France', url: 'https://www.iadfrance.fr/' },
 };
 
 const KEY_STATS = [
   { value: '8 ans+', label: "d'expérience" },
+  { value: '+ de 240', label: 'ventes en 5 ans, avant iad' },
   { value: String(GOOGLE_REVIEWS_COUNT), label: 'avis Google' },
   { value: '40+', label: 'portails de diffusion' },
   { value: '20', label: 'communes couvertes' },
@@ -62,8 +66,8 @@ const heading = 'font-serif text-3xl font-normal leading-[1.12] tracking-tight m
 export const About: React.FC = () => (
   <>
     <SEO
-      title="À propos : Mickaël Lima, conseiller immobilier"
-      description="Découvrez Mickaël Lima Dos Santos, conseiller immobilier avec plus de 8 ans d'expérience dans le Pays de Gex. Connaissance locale, stratégie de vente et accompagnement personnalisé."
+      title="Mickaël Lima, agent commercial immobilier iad France"
+      description="Mickaël Lima Dos Santos, agent commercial immobilier iad France à Divonne-les-Bains, avec plus de 8 ans d'expérience dans le Pays de Gex. Connaissance locale, stratégie de vente et accompagnement personnalisé."
       canonical="/about"
       schema={ABOUT_SCHEMA}
     />
@@ -96,7 +100,7 @@ export const About: React.FC = () => (
                 <img src={AGENT_PHOTO} alt="Mickaël Lima Dos Santos, conseiller immobilier" width="800" height="1000" loading="lazy" className="aspect-[4/5] w-full rounded-[24px] object-cover" />
                 <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/25 bg-[#011d41]/50 p-5 text-white backdrop-blur-2xl">
                   <p className="font-serif text-2xl">Mickaël Lima Dos Santos</p>
-                  <p className="mt-1 text-xs text-white/75">Conseiller immobilier · Divonne-les-Bains</p>
+                  <p className="mt-1 text-xs text-white/75">Agent commercial immobilier · iad France</p>
                 </figcaption>
                 <a href="https://share.google/fvsAyaT6pI2059MZF" target="_blank" rel="noopener noreferrer" className="absolute -top-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white px-4 py-3 text-xs shadow-lg"><Star size={13} className="fill-[#011d41]" aria-hidden="true" />5,0 · {GOOGLE_REVIEWS_COUNT} avis Google</a>
               </figure>
@@ -106,10 +110,10 @@ export const About: React.FC = () => (
             <Reveal y={6}>
               <SectionLabel>Faisons connaissance</SectionLabel>
               <h2 className={`${heading} mt-7`}>Votre projet,<br /><span className="font-accent italic">mon engagement.</span></h2>
-              <p className="mt-7 text-xl leading-relaxed">Bonjour, je suis Mickaël Lima Dos Santos, conseiller immobilier, basé à Divonne-les-Bains, au cœur du Pays de Gex.</p>
+              <p className="mt-7 text-xl leading-relaxed">Bonjour, je suis Mickaël Lima Dos Santos, agent commercial immobilier du réseau iad France, basé à Divonne-les-Bains, au cœur du Pays de Gex.</p>
             </Reveal>
             <div className="mt-9 space-y-6 text-base leading-relaxed text-gray-500 md:text-lg">
-              <Reveal y={6}><p>Depuis plus de 8 ans, j’accompagne les projets immobiliers du secteur : appartements, maisons, biens de prestige et locaux commerciaux. Ces années sur le terrain ont construit ma connaissance du marché local.</p></Reveal>
+              <Reveal y={6}><p>Depuis plus de 8 ans, j’accompagne les projets immobiliers du secteur : appartements, maisons, biens de prestige et locaux commerciaux. Plus de 240 ventes réalisées en cinq ans dans le Pays de Gex, avant de rejoindre iad France, ont construit ma connaissance du terrain.</p></Reveal>
               <Reveal y={6}><p>Bilingue français-anglais, je travaille avec une clientèle française, suisse et internationale : frontaliers, expatriés et collaborateurs du CERN, de l’ONU et de l’OMS. Cette proximité m’aide à comprendre les attentes de chaque acquéreur.</p></Reveal>
               <Reveal y={6}><p>Mon ancrage à Divonne me permet de lire les micro-marchés commune par commune, de connaître les infrastructures locales et d’estimer votre bien au juste prix dès notre premier rendez-vous. Rémunéré uniquement à la commission, je partage votre objectif : une vente réussie.</p></Reveal>
             </div>

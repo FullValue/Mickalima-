@@ -14,6 +14,7 @@ import { NosBiens } from './components/NosBiens';
 import { NosBiensDetail } from './components/NosBiensDetail';
 import { PAGES_BIENS_VISIBLES } from './components/biensData';
 import { ACTIVITE_SUSPENDUE } from './components/transition';
+import { IDENTITE } from './components/identiteLegale';
 import { TransitionBanner, TransitionPage } from './components/TransitionNotice';
 import { Partners } from './components/Partners';
 import { Blog } from './components/Blog';
@@ -27,7 +28,6 @@ import { FrontalierCommunePage } from './components/FrontalierCommunePage';
 import { MentionsLegales } from './components/MentionsLegales';
 import { PolitiqueConfidentialite } from './components/PolitiqueConfidentialite';
 import { NotFound } from './components/NotFound';
-import { RevalisFooter } from './components/nosBiensShared';
 import { Preloader } from './components/Preloader';
 // Refonte accueil « Oakline » — voir ref/oakline-reconstruction.md
 import { HeroShowcase } from './components/oakline/HeroShowcase';
@@ -48,7 +48,7 @@ const HOMEPAGE_SCHEMA = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Mickaël Lima — Conseiller immobilier, Pays de Gex',
+    name: 'Mickaël Lima — Immobilier Pays de Gex',
     url: 'https://mickael-lima.immo/',
     inLanguage: 'fr-FR',
     publisher: { '@type': 'Person', name: 'Mickaël Lima' },
@@ -58,7 +58,7 @@ const HOMEPAGE_SCHEMA = [
     '@type': 'ProfessionalService',
     name: 'Mickaël Lima',
     description:
-      'Agent commercial immobilier basé à Divonne-les-Bains, dans le Pays de Gex : conseil, mise en valeur professionnelle et stratégie de vente adaptée à chaque bien.',
+      'Agent commercial immobilier du réseau iad France, basé à Divonne-les-Bains, dans le Pays de Gex : estimation gratuite, mise en valeur professionnelle et stratégie de vente adaptée à chaque bien.',
     url: 'https://mickael-lima.immo',
     telephone: '+33769313502',
     email: 'mickainvest@gmail.com',
@@ -109,6 +109,7 @@ const HOMEPAGE_SCHEMA = [
       'https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/',
       'https://share.google/fvsAyaT6pI2059MZF',
       'https://www.facebook.com/profile.php?id=61560497586921',
+      IDENTITE.ficheIad,
     ],
   },
   {
@@ -123,15 +124,16 @@ const HOMEPAGE_SCHEMA = [
       'Immobilier CERN expatriés',
       'Immobilier de prestige',
     ],
-    sameAs: ['https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/'],
+    affiliation: { '@type': 'Organization', name: 'iad France', url: 'https://www.iadfrance.fr/' },
+    sameAs: ['https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/', IDENTITE.ficheIad],
   },
 ];
 
 const HomePage: React.FC = () => (
   <>
     <SEO
-      title="Immobilier Pays de Gex : conseiller immobilier | Mickaël Lima"
-      description="Mickaël Lima, conseiller immobilier dans le Pays de Gex : connaissance du marché local, clientèle frontalière et internationale, suivi personnel du premier échange à la signature."
+      title="Immobilier Pays de Gex : estimation et vente | Mickaël Lima"
+      description="Mickaël Lima, agent commercial immobilier iad France dans le Pays de Gex : estimation gratuite, vente de maisons et appartements, un seul interlocuteur."
       canonical="/"
       schema={HOMEPAGE_SCHEMA}
     />
@@ -158,12 +160,6 @@ export const AppContent: React.FC = () => {
   const isFirstRoute = useRef(true);
   useEffect(() => { isFirstRoute.current = false; }, []);
 
-  // /nos-biens et ses pages détail embarquent le footer DA Revalis (non modifié) —
-  // dès qu'une des deux routes (affichée ou cible) est concernée, on rend uniquement
-  // RevalisFooter pour éviter le double footer pendant la transition.
-  // Toutes les autres routes utilisent le nouveau SiteFooter (refonte Oakline).
-  const hasOwnFooter =
-    location.pathname.startsWith('/nos-biens') || displayedPath.startsWith('/nos-biens');
   return (
   <LazyMotion features={domAnimation}>
     <Preloader />
@@ -213,7 +209,7 @@ export const AppContent: React.FC = () => {
         </m.div>
         </AnimatePresence>
       </main>
-      <FooterReveal>{hasOwnFooter ? <RevalisFooter /> : <SiteFooter />}</FooterReveal>
+      <FooterReveal><SiteFooter /></FooterReveal>
     </div>
   </LazyMotion>
   );

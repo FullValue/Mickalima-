@@ -219,7 +219,7 @@ export const PrixImmobilierPage: React.FC = () => {
                 Une médiane mélange des biens très différents. L’état, l’étage, la vue, le terrain ou la proximité de la douane font varier le prix d’un bien de plusieurs centaines d’euros par m².
               </p>
               <p className="mt-4 text-gray-600 font-light text-lg leading-relaxed">
-                Conseiller immobilier, Mickaël Lima visite votre bien et vous remet un avis de valeur argumenté, gratuit et sans engagement.
+                Agent commercial immobilier iad France, Mickaël Lima visite votre bien et vous remet un avis de valeur argumenté, gratuit et sans engagement.
               </p>
             </div>
             <CommuneLeadForm communeName={commune.name} communeCp={commune.cp} />

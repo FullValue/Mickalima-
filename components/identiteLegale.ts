@@ -21,7 +21,7 @@ export interface Mandant {
 }
 
 export const IDENTITE = {
-  nom: 'Mickaël Lima (Michael Lima dos Santos)',
+  nom: 'Mickaël Lima Dos Santos',
   qualite: 'Agent commercial immobilier',
   adresse: '328 Rue des Fontanettes, 01220 Divonne-les-Bains',
   telephone: '07 69 31 35 02',
@@ -35,9 +35,20 @@ export const IDENTITE = {
   siret: '830 175 881 00036',
   /**
    * Titulaire de la carte professionnelle pour le compte duquel il exerce.
-   * null pendant la transition (aucune habilitation) ; renseigner les données I@D à l'arrivée.
+   * Source : https://www.iadfrance.fr/mentions-legales (relevé le 17/12/2026). null = aucune habilitation.
    */
-  mandant: null as Mandant | null,
+  mandant: {
+    raisonSociale: 'I@D France',
+    adresse: 'SAS au capital de 100 000 €, RCS Melun 503 676 421, 1 allée de la Ferme de Varâtre, Immeuble Carré Haussmann III, 77127 Lieusaint',
+    carteNumero: 'CPI 7702 2018 000 028 002',
+    carteCci: "Chambre de commerce et d'industrie de Seine-et-Marne",
+    garantieFinanciere: '110 000 € (sans manipulation de fonds), CEGC, 59 avenue Pierre Mendès-France, 75013 Paris',
+    assuranceRcp: 'GENERALI IARD n° AN260587/14973, 89 rue Taitbout, 75009 Paris',
+    baremeUrl: 'https://www.iadfrance.fr/bareme_honoraires_iad.pdf',
+    mediateur: 'AVENIR CONSO, 197 boulevard Saint-Germain, 75007 Paris, www.avenir-conso.com',
+  } as Mandant | null,
+  /** Fiche officielle de Mickaël chez iad France. */
+  ficheIad: 'https://www.iadfrance.fr/conseiller-immobilier/mickael.lima-dos-santos',
 };
 
 /** « RSAC de Bourg-en-Bresse n° 123 456 789 », ou chaîne vide si non renseigné. */

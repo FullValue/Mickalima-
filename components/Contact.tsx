@@ -9,7 +9,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import { PillButton } from './oakline/primitives';
 import { FORM_FIELD_CLASS } from './formStyles';
 import { TESTIMONIALS, GOOGLE_REVIEWS_URL } from './oakline/TestimonialsShowcase';
-import { BIENS, PAGES_BIENS_VISIBLES } from './biensData';
+import { BIENS } from './biensData';
 import { buildWhatsappUrl } from './oakline/whatsapp';
 import { GOOGLE_REVIEWS_COUNT } from '../constants';
 
@@ -148,7 +148,7 @@ export const Estimation: React.FC = () => {
                         <span className="whitespace-nowrap">de <span className="italic">votre bien.</span></span>
                     </m.h1>
                     <p className="mt-7 max-w-xl text-lg leading-relaxed text-gray-500">
-                      Conseiller immobilier à Divonne-les-Bains, Mickaël Lima vous rappelle sous 24 h, visite votre maison ou votre appartement et vous remet un avis de valeur argumenté, fondé sur les ventes comparables de votre commune. Gratuit et sans engagement.
+                      Agent commercial immobilier iad France à Divonne-les-Bains, Mickaël Lima vous rappelle sous 24 h, visite votre maison ou votre appartement et vous remet un avis de valeur argumenté, fondé sur les ventes comparables de votre commune. Gratuit et sans engagement.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-3">
                       <a href="#formulaire-estimation" className="rounded-full bg-[#011d41] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-textMain">Remplir le formulaire</a>
@@ -342,7 +342,7 @@ export const Estimation: React.FC = () => {
                             </div>
                             <div className="text-center md:text-left text-textMain">
                                 <h4 className="text-2xl font-bold tracking-tight mb-1">Mickaël Lima</h4>
-                                <p className="text-sm font-bold uppercase tracking-widest text-primary mb-4">Conseiller immobilier</p>
+                                <p className="text-sm font-bold uppercase tracking-widest text-primary mb-4">Agent commercial immobilier · iad France</p>
                                 <div className="flex items-center justify-center md:justify-start gap-3 bg-surface border border-gray-100 px-5 py-3 rounded-[10px] w-fit mx-auto md:mx-0 shadow-inner group-hover:bg-primary/5 transition-colors">
                                     <Phone size={18} className="text-primary" />
                                     <span className="font-bold tracking-wide">+33 7 69 31 35 02</span>
@@ -401,7 +401,7 @@ export const Estimation: React.FC = () => {
         </section>
 
         {/* ── Ventes réalisées (masquée avec les pages biens) ── */}
-        {PAGES_BIENS_VISIBLES && <section aria-labelledby="estimation-ventes-title" className="py-20 bg-white border-t border-gray-100">
+        {BIENS.some((b) => b.status === 'Vendu') && <section aria-labelledby="estimation-ventes-title" className="py-20 bg-white border-t border-gray-100">
             <div className="container mx-auto px-6 max-w-5xl">
                 <h2 id="estimation-ventes-title" className="text-3xl md:text-4xl font-medium text-textMain tracking-tight mb-10">
                     Ventes réalisées dans le Pays de Gex

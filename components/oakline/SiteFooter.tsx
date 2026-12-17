@@ -1,4 +1,4 @@
-import { ligneLegale } from '../identiteLegale';
+import { IDENTITE, ligneLegale } from '../identiteLegale';
 import { ACTIVITE_SUSPENDUE, TRANSITION_TEXTE, TRANSITION_TITRE } from '../transition';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -30,6 +30,7 @@ const WHATSAPP_URL =
 const PAGES_LINKS = NAV_ITEMS.filter((item) => item.path !== '/mandats');
 
 const SERVICES_LINKS = [
+  { label: 'Nos biens', to: '/nos-biens/' },
   { label: 'Mandat Signature', to: '/mandat-signature/' },
   { label: 'Mandat Exclusif', to: '/mandat-exclusif/' },
   { label: 'Estimation offerte', to: '/estimation/' },
@@ -161,7 +162,7 @@ export const SiteFooter: React.FC = () => (
             />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">
-            Conseiller immobilier dans le Pays de Gex et le bassin genevois. Vente,
+            Agent commercial immobilier du réseau iad France, dans le Pays de Gex et le bassin genevois. Vente,
             estimation et accompagnement des vendeurs comme des acquéreurs
             frontaliers.
           </p>
@@ -276,6 +277,18 @@ export const SiteFooter: React.FC = () => (
                 </Link>
               </li>
             ))}
+            {IDENTITE.mandant && (
+              <li>
+                <a
+                  href={IDENTITE.mandant.baremeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rf-link text-white/85 transition-colors hover:text-white"
+                >
+                  Barème des honoraires
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>

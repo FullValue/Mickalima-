@@ -4,23 +4,13 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/nos-biens",
-      "destination": "/",
+      "source": "/nos-biens/:slug",
+      "destination": "/nos-biens/",
       "permanent": false
     },
     {
-      "source": "/nos-biens/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/nos-biens/:path*/",
-      "destination": "/",
+      "source": "/nos-biens/:slug/",
+      "destination": "/nos-biens/",
       "permanent": false
     },
     {

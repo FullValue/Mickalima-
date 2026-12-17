@@ -167,7 +167,7 @@ export const CommuneEstimationPage: React.FC = () => {
 
               {!ACTIVITE_SUSPENDUE && (
               <p className="text-white/85 text-lg font-light max-w-xl leading-relaxed mb-4">
-                Conseiller immobilier, je vous accompagne pour vendre votre maison ou votre appartement à {commune.name}, avec un suivi direct du premier rendez-vous à la signature.
+                Agent commercial immobilier du réseau iad France, je vous accompagne pour vendre votre maison ou votre appartement à {commune.name}, avec un suivi direct du premier rendez-vous à la signature.
               </p>
               )}
               <p className="text-white/70 text-lg font-light max-w-xl leading-relaxed">
