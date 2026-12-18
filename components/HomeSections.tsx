@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { CheckCircle, Users, Globe, Eye, MessageSquare, Heart, Target, Layers, TrendingUp, Star, Award, ShieldCheck, ArrowRight, Play, ArrowUpRight, Phone, Calendar, Home, ChevronRight, CheckCircle2, ChevronDown, Search, Building, MapPin } from 'lucide-react';
-import { IMAGES, BLOG_POSTS, COMMUNES } from '../constants';
+import { IMAGES, BLOG_POSTS, COMMUNES, GOOGLE_REVIEWS_COUNT } from '../constants';
 import { Link } from 'react-router-dom';
 import { m } from 'framer-motion';
 
@@ -320,7 +320,7 @@ export const Testimonials: React.FC = () => {
                         5,0<span className="text-gray-300 text-3xl md:text-4xl">/5</span>
                     </div>
                     <p className="text-gray-500 text-base md:text-lg font-light mt-4 mb-8">
-                        Sur <span className="font-bold text-textMain">31 avis Google</span>: Pays de Gex
+                        Sur <span className="font-bold text-textMain">{GOOGLE_REVIEWS_COUNT} avis Google</span>: Pays de Gex
                     </p>
                     <a
                         href="https://share.google/fvsAyaT6pI2059MZF"

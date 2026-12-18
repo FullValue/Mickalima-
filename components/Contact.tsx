@@ -68,7 +68,7 @@ const ESTIMATION_SCHEMA = [
 ];
 
 const ESTIMATION_REVIEWS = TESTIMONIALS.filter((t) =>
-    ['Dylan Areias', 'Veronique', 'Laurent Fine'].includes(t.name),
+    ['Aude Tanguy', 'emmanuel vigeant', 'Dylan Areias'].includes(t.name),
 );
 
 const fadeInUp = {
