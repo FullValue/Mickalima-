@@ -143,7 +143,7 @@ export const initTracking = (): void => {
 
   if (getConsent() === 'granted') loadGa4(ga4Id());
 
-  // Clics sur un numéro de téléphone, où qu'il soit sur le site
+  // Clics sur un numéro de téléphone ou une adresse e-mail, où qu'ils soient sur le site
   // (les boutons WhatsApp ont déjà leurs propres événements).
   document.addEventListener(
     'click',
@@ -151,6 +151,7 @@ export const initTracking = (): void => {
       const a = (e.target as Element | null)?.closest?.('a');
       const href = a?.getAttribute('href') || '';
       if (href.startsWith('tel:')) track('phone_click', { page: window.location.pathname });
+      else if (href.startsWith('mailto:')) track('email_click', { page: window.location.pathname });
     },
     { capture: true },
   );
