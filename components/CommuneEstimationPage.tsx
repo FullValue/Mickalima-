@@ -17,6 +17,7 @@ import { SEO } from './SEO';
 import { CommuneLinks } from './CommuneLinks';
 import { CommuneLeadForm } from './CommuneLeadForm';
 import { TransitionCard } from './TransitionNotice';
+import { CommuneVendus } from './CommuneVendus';
 
 export const CommuneEstimationPage: React.FC = () => {
   const { commune: communeSlug } = useParams<{ commune: string }>();
@@ -306,6 +307,9 @@ export const CommuneEstimationPage: React.FC = () => {
             </div>
           </div>
         </section>
+
+        {/* ── Biens vendus ── */}
+        <CommuneVendus communeName={commune.name} voisines={commune.voisines} />
 
         {/* ── CTA Estimation ── */}
         {!ACTIVITE_SUSPENDUE && <section className="py-24 bg-primary relative overflow-hidden">

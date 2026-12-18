@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { useParams, Navigate, Link } from 'react-router-dom';
+import { COMMUNES } from '../constants';
 import {
   BedDouble,
   Bath,
@@ -414,6 +415,14 @@ export const NosBiensDetail: React.FC = () => {
               <p style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 16, color: T.dark, marginBottom: 14 }}>
                 <MapPin size={17} aria-hidden="true" /> {property.city} ({property.cp})
               </p>
+              {(() => {
+                const c = COMMUNES.find((x) => x.name === property.city);
+                return c ? (
+                  <Link to={`/${c.slug}/estimation-immobiliere/`} style={{ fontSize: 15, color: T.dark, textDecoration: 'underline', marginBottom: 14 }}>
+                    Immobilier à {c.name} : prix et estimation
+                  </Link>
+                ) : null;
+              })()}
               <h1 style={{ fontFamily: T.heading, fontWeight: 400, fontSize: 'clamp(32px, 3vw, 44px)', lineHeight: '1.12em', color: T.dark }}>
                 {property.typeLabel}: {property.city}
               </h1>
