@@ -107,6 +107,7 @@ const HOMEPAGE_SCHEMA = [
     paymentAccepted: 'Virement bancaire, Chèque',
     sameAs: [
       'https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/',
+      'https://www.instagram.com/mickael_limadossantos/',
       'https://share.google/fvsAyaT6pI2059MZF',
       'https://www.facebook.com/profile.php?id=61560497586921',
       IDENTITE.ficheIad,
@@ -125,7 +126,7 @@ const HOMEPAGE_SCHEMA = [
       'Immobilier de prestige',
     ],
     affiliation: { '@type': 'Organization', name: 'iad France', url: 'https://www.iadfrance.fr/' },
-    sameAs: ['https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/', IDENTITE.ficheIad],
+    sameAs: ['https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/', 'https://www.instagram.com/mickael_limadossantos/', IDENTITE.ficheIad],
   },
 ];
 

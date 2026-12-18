@@ -55,6 +55,7 @@ export const BlogPostPage: React.FC = () => {
       url: 'https://mickael-lima.immo/about/',
       sameAs: [
         'https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/',
+        'https://www.instagram.com/mickael_limadossantos/',
       ],
     },
     publisher: {

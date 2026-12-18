@@ -38,6 +38,7 @@ const MANDAT_PROVIDER = {
   email: 'mickainvest@gmail.com',
   sameAs: [
     'https://www.linkedin.com/in/mickael-lima-dos-santos-97137419b/',
+    'https://www.instagram.com/mickael_limadossantos/',
     'https://share.google/fvsAyaT6pI2059MZF',
   ],
   address: {
