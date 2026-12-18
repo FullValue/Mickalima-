@@ -117,7 +117,7 @@ export const ContactPage: React.FC = () => {
         <>
         <SEO
             title={ACTIVITE_SUSPENDUE ? "Contact : Mickaël Lima, conseiller immobilier Pays de Gex" : "Contact | Estimation Gratuite: Mickaël Lima Pays de Gex"}
-            description={ACTIVITE_SUSPENDUE ? "Coordonnées de Mickaël Lima, conseiller immobilier dans le Pays de Gex : téléphone et email." : "Contactez Mickaël Lima pour une estimation gratuite et confidentielle de votre bien dans le Pays de Gex. Première réponse sous 24 h, déplacement sur site inclus."}
+            description={ACTIVITE_SUSPENDUE ? "Coordonnées de Mickaël Lima, conseiller immobilier dans le Pays de Gex : téléphone et email." : "Contactez Mickaël Lima pour une estimation gratuite et confidentielle dans le Pays de Gex. Réponse sous 24 h, déplacement sur site inclus."}
             canonical="/contact"
             schema={CONTACT_SCHEMA}
         />

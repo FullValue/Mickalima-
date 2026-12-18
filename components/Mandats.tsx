@@ -541,7 +541,7 @@ export const MandatExclusif: React.FC = () => (
   <>
     <SEO
       title="Mandat Exclusif | L'Excellence Immobilière: Mickaël Lima"
-      description="Le Mandat Exclusif propose une présentation visuelle soignée, des formats vidéo et une stratégie de diffusion sur mesure pour les biens d'exception dans le Pays de Gex."
+      description="Mandat exclusif : présentation visuelle soignée, vidéo et diffusion sur mesure pour vendre un bien d'exception dans le Pays de Gex."
       canonical="/mandat-exclusif"
       schema={MANDAT_EXCLUSIF_SCHEMA}
     />

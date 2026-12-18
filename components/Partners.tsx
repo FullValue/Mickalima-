@@ -63,7 +63,7 @@ export const Partners: React.FC = () => {
         <>
             <SEO
                 title="Partenaires | Réseau d'Experts: Mickaël Lima Pays de Gex"
-                description="Courtiers, artisans qualifiés, architectes d'intérieur et entreprises de rénovation : le réseau de partenaires sélectionnés de Mickaël Lima pour votre projet immobilier."
+                description="Courtiers, artisans, architectes d'intérieur et entreprises de rénovation : le réseau de partenaires de Mickaël Lima pour votre projet immobilier."
                 canonical="/partenaires"
             />
             <div className="min-h-screen bg-white">

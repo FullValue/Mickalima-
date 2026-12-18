@@ -81,7 +81,7 @@ export const BlogPostPage: React.FC = () => {
     <>
     <SEO
       title={post.seoTitle ?? post.title}
-      description={post.excerpt}
+      description={post.seoDescription ?? post.excerpt}
       canonical={`/blog/${post.slug}`}
       ogImage={post.image.replace(/^(\/images\/blog\/.+)\.webp$/, '$1.jpg')}
       ogType="article"

@@ -45,6 +45,8 @@ export interface BlogPost {
   title: string;
   /** Titre pour Google (<title>), distinct du H1 et sous 60 caractères. */
   seoTitle?: string;
+  /** Meta description pour Google (160 caractères max), sinon l'extrait est utilisé. */
+  seoDescription?: string;
   excerpt: string;
   date: string;
   image: string;

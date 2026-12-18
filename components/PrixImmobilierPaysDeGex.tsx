@@ -5,6 +5,7 @@ import { m } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, MapPin, TrendingUp } from 'lucide-react';
 import { GOOGLE_REVIEWS_COUNT, COMMUNES, COMMUNE_CARD_IMAGES, COMMUNE_DVF_PERIOD, COMMUNE_DVF_SOURCE } from '../constants';
 import { SEO } from './SEO';
+import { cityPlace, guideArticle, GUIDES_DATE_MODIFIED } from './schemaShared';
 
 export const PrixImmobilierPaysDeGex: React.FC = () => {
   // Amplitude des médianes communales DVF, et non fourchette des transactions.
@@ -14,6 +15,13 @@ export const PrixImmobilierPaysDeGex: React.FC = () => {
   const allMaisonMax = Math.max(...COMMUNES.map(c => c.prixMaisonMin));
 
   const schema = [
+    guideArticle({
+      headline: `Prix immobilier dans le Pays de Gex : médianes DVF ${COMMUNE_DVF_PERIOD}`,
+      description: `Prix immobiliers médians de neuf communes du Pays de Gex, appartements et maisons, issus des ventes DVF de ${COMMUNE_DVF_PERIOD}.`,
+      path: '/prix-immobilier/pays-de-gex/',
+      datePublished: '2026-05-14',
+      dateModified: GUIDES_DATE_MODIFIED,
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -35,13 +43,7 @@ export const PrixImmobilierPaysDeGex: React.FC = () => {
         postalCode: '01220',
         addressCountry: 'FR',
       },
-      areaServed: COMMUNES.map(c => ({
-        '@type': 'City',
-        name: c.name,
-        postalCode: c.cp,
-        addressRegion: 'Ain',
-        addressCountry: 'FR',
-      })),
+      areaServed: COMMUNES.map(c => (cityPlace(c.name, c.cp))),
       description: `Prix immobiliers médians de neuf communes du Pays de Gex, issus des ventes DVF de ${COMMUNE_DVF_PERIOD}.`,
     },
   ];

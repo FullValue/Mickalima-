@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { GOOGLE_REVIEWS_COUNT, COMMUNES, COMMUNE_DVF_PERIOD, COMMUNE_DVF_SOURCE, getCommuneHeroImage } from '../constants';
 import { SEO } from './SEO';
+import { cityPlace } from './schemaShared';
 import { CommuneLinks } from './CommuneLinks';
 import { CommuneLeadForm } from './CommuneLeadForm';
 import { TransitionCard } from './TransitionNotice';
@@ -78,13 +79,7 @@ export const CommuneEstimationPage: React.FC = () => {
         postalCode: '01220',
         addressCountry: 'FR',
       },
-      areaServed: {
-        '@type': 'City',
-        name: commune.name,
-        postalCode: commune.cp,
-        addressRegion: 'Ain',
-        addressCountry: 'FR',
-      },
+      areaServed: cityPlace(commune.name, commune.cp),
       description: ACTIVITE_SUSPENDUE
         ? `Conseiller immobilier à ${commune.name} (${commune.cp}) : marché local, prix des maisons et des appartements dans le Pays de Gex.`
         : `Conseiller immobilier à ${commune.name} (${commune.cp}) : estimation gratuite, vente de maisons et d'appartements dans le Pays de Gex.`,

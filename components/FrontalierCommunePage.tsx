@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { GOOGLE_REVIEWS_COUNT, COMMUNES, COMMUNE_DVF_PERIOD, COMMUNE_DVF_SOURCE, getCommuneHeroImage } from '../constants';
 import { SEO } from './SEO';
+import { cityPlace, guideArticle, GUIDES_DATE_MODIFIED } from './schemaShared';
 import { CommuneLinks } from './CommuneLinks';
 
 const CRITERIA_BASE = [
@@ -70,6 +71,13 @@ export const FrontalierCommunePage: React.FC = () => {
   const isFerney = commune.slug === 'ferney-voltaire';
 
   const schema = [
+    guideArticle({
+      headline: `Vivre à ${commune.name} en travaillant à Genève`,
+      description: `Acheter à ${commune.name} (${commune.cp}) en travaillant à Genève : trajets, prix DVF et points à vérifier.`,
+      path: `/frontalier/${commune.slug}/`,
+      datePublished: '2026-05-07',
+      dateModified: GUIDES_DATE_MODIFIED,
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -101,13 +109,7 @@ export const FrontalierCommunePage: React.FC = () => {
         postalCode: '01220',
         addressCountry: 'FR',
       },
-      areaServed: {
-        '@type': 'City',
-        name: commune.name,
-        postalCode: commune.cp,
-        addressRegion: 'Ain',
-        addressCountry: 'FR',
-      },
+      areaServed: cityPlace(commune.name, commune.cp),
       description: `Immobilier à ${commune.name} pour les frontaliers travaillant à Genève. Expertise marché local, clientèle CERN, ONU et organisations internationales.`,
     },
   ];

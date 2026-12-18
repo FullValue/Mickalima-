@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { GOOGLE_REVIEWS_COUNT, COMMUNES, COMMUNE_DVF_PERIOD, COMMUNE_DVF_SOURCE, getCommuneHeroImage } from '../constants';
 import { SEO } from './SEO';
+import { cityPlace, guideArticle, GUIDES_DATE_MODIFIED } from './schemaShared';
 import { CommuneLinks } from './CommuneLinks';
 import { CommuneLeadForm } from './CommuneLeadForm';
 
@@ -36,6 +37,13 @@ export const PrixImmobilierPage: React.FC = () => {
   const voisines = commune.voisines.map((slug) => COMMUNES.find((c) => c.slug === slug)).filter(Boolean) as typeof COMMUNES;
 
   const schema = [
+    guideArticle({
+      headline: `Prix immobilier à ${commune.name} : médianes DVF ${COMMUNE_DVF_PERIOD}`,
+      description: `Prix immobiliers médians à ${commune.name} (${commune.cp}), appartements et maisons, calculés sur les ventes DVF de ${COMMUNE_DVF_PERIOD}.`,
+      path: `/prix-immobilier/${commune.slug}/`,
+      datePublished: '2026-05-07',
+      dateModified: GUIDES_DATE_MODIFIED,
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -73,13 +81,7 @@ export const PrixImmobilierPage: React.FC = () => {
         postalCode: '01220',
         addressCountry: 'FR',
       },
-      areaServed: {
-        '@type': 'City',
-        name: commune.name,
-        postalCode: commune.cp,
-        addressRegion: 'Ain',
-        addressCountry: 'FR',
-      },
+      areaServed: cityPlace(commune.name, commune.cp),
       description: `Prix immobiliers médians à ${commune.name}, calculés sur les ventes DVF de ${COMMUNE_DVF_PERIOD}, par type de bien.`,
     },
   ];

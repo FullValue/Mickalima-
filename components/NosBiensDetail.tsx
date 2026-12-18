@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { SEO } from './SEO';
+import { AGENT_REF } from './schemaShared';
 import { T, AGENT_PHOTO, ListingCard, NBProperty, formatPrice, formatSurface } from './nosBiensShared';
 import { BIENS } from './biensData';
 import { PropertyLogoBlur } from './propertyPhotoBlur';
@@ -291,7 +292,7 @@ export const NosBiensDetail: React.FC = () => {
       ...(property.rooms ? { numberOfRooms: property.rooms } : {}),
       address: { '@type': 'PostalAddress', addressLocality: property.city, postalCode: property.cp, addressCountry: 'FR' },
     },
-    provider: { '@type': 'ProfessionalService', name: 'Mickaël Lima', url: 'https://mickael-lima.immo/' },
+    provider: AGENT_REF,
   };
 
   return (

@@ -22,7 +22,6 @@ const ABOUT_SCHEMA = {
     postalCode: '01220',
     addressCountry: 'FR',
   },
-  areaServed: 'Pays de Gex',
   description:
     'Agent commercial immobilier du réseau iad France, spécialisé dans le marché franco-suisse du Pays de Gex. Plus de 8 ans d’expérience.',
   knowsAbout: [
@@ -68,7 +67,7 @@ export const About: React.FC = () => (
   <>
     <SEO
       title="Mickaël Lima, agent commercial immobilier iad France"
-      description="Mickaël Lima Dos Santos, agent commercial immobilier iad France à Divonne-les-Bains, avec plus de 8 ans d'expérience dans le Pays de Gex. Connaissance locale, stratégie de vente et accompagnement personnalisé."
+      description="Mickaël Lima Dos Santos, agent commercial immobilier iad France à Divonne-les-Bains : 8 ans d'expérience dans le Pays de Gex, estimation et vente."
       canonical="/about"
       schema={ABOUT_SCHEMA}
     />

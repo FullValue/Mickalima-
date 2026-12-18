@@ -57,6 +57,8 @@ const HOMEPAGE_SCHEMA = [
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: 'Mickaël Lima',
+    logo: 'https://mickael-lima.immo/images/mickael-lima-logo.png',
+    image: 'https://mickael-lima.immo/images/pool-cta-final.jpg',
     description:
       'Agent commercial immobilier du réseau iad France, basé à Divonne-les-Bains, dans le Pays de Gex : estimation gratuite, mise en valeur professionnelle et stratégie de vente adaptée à chaque bien.',
     url: 'https://mickael-lima.immo',

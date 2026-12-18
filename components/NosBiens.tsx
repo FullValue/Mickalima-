@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { SEO } from './SEO';
+import { AGENT_REF } from './schemaShared';
 import { PillButton } from './oakline/primitives';
 import { T, ListingCard } from './nosBiensShared';
 import { BIENS } from './biensData';
@@ -74,7 +75,7 @@ const NOSBIENS_SCHEMA = {
   description:
     'Maisons et appartements accompagnés par Mickaël Lima dans le Pays de Gex.',
   url: 'https://mickael-lima.immo/nos-biens/',
-  about: { '@type': 'ProfessionalService', name: 'Mickaël Lima' },
+  about: AGENT_REF,
 };
 
 const HAS_EN_VENTE = BIENS.some((p) => p.status !== 'Vendu');
