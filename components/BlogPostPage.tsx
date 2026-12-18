@@ -204,6 +204,26 @@ export const BlogPostPage: React.FC = () => {
                 </div>
                 <PillButton to="/contact/" variant="solid" arrow>Me contacter</PillButton>
               </div>
+
+              {/* À lire aussi : les 3 guides suivants (rotation), chaque article reçoit ainsi 3 liens internes */}
+              <nav aria-labelledby="a-lire-aussi" className="mt-16">
+                <h2 id="a-lire-aussi" className="mb-6 font-serif text-2xl text-[#011d41]">À lire aussi</h2>
+                <ul className="grid gap-4 sm:grid-cols-3">
+                  {[1, 2, 3]
+                    .map((k) => BLOG_POSTS[(BLOG_POSTS.indexOf(post) + k) % BLOG_POSTS.length])
+                    .map((p) => (
+                      <li key={p.slug}>
+                        <Link
+                          to={`/blog/${p.slug}/`}
+                          className="block h-full rounded-[20px] border border-[#ebebeb] bg-white p-5 transition-colors hover:border-[#011d41]/30"
+                        >
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">{p.category}</span>
+                          <span className="mt-2 block font-serif text-lg leading-snug text-[#011d41]">{p.title}</span>
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </nav>
             </main>
 
           </div>

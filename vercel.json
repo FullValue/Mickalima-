@@ -4,6 +4,86 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/nos-biens/center-square-villa",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/center-square-villa/",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/cobble-hill-penthouse",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/cobble-hill-penthouse/",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/delaware-park-villa",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/delaware-park-villa/",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/hudson-view-condo",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/hudson-view-condo/",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/lark-street-villa",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/lark-street-villa/",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/park-avenue-penthouse",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/park-avenue-penthouse/",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/riverside-modern-villa",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/riverside-modern-villa/",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/sobha-apartment",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-biens/sobha-apartment/",
+      "destination": "/nos-biens/",
+      "permanent": true
+    },
+    {
       "source": "/nos-biens/maison-individuelle-5-pieces-grilly-01220-vm976",
       "destination": "/nos-biens/",
       "permanent": false

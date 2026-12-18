@@ -302,7 +302,9 @@ export const TestimonialsShowcase: React.FC = () => {
             aria-hidden={i >= TESTIMONIALS.length || undefined}
             className="mr-5 flex w-[300px] shrink-0 flex-col rounded-[24px] border border-[#ebebeb] bg-[#fafafa] p-7 sm:w-[340px]"
           >
-            <Stars className="text-[#011d41]" rating={t.rating} />
+            <p role="img" aria-label={`Note de ${t.rating} sur 5`} className="text-base leading-none tracking-[0.15em] text-[#011d41]">
+              {'★'.repeat(t.rating)}<span className="text-[#011d41]/25">{'★'.repeat(5 - t.rating)}</span>
+            </p>
             <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#011d41]/70">
               Avis Google
             </p>
