@@ -115,7 +115,7 @@ export const CommuneEstimationPage: React.FC = () => {
   return (
     <>
       <SEO
-        title={ACTIVITE_SUSPENDUE ? `Immobilier ${commune.name} : prix et marché local | Mickaël Lima` : `Immobilier ${commune.name} : estimation gratuite | Mickaël Lima`}
+        title={ACTIVITE_SUSPENDUE ? `Immobilier ${commune.name} : prix et marché local | Mickaël Lima` : `Immobilier ${commune.name} : prix, ventes et estimation`}
         description={ACTIVITE_SUSPENDUE
           ? `Immobilier à ${commune.name} (${commune.cp}) : marché local et prix, maisons ${commune.prixMaisonMin.toLocaleString('fr-FR')} €/m² en médiane DVF.`
           : `Immobilier à ${commune.name} (${commune.cp}) avec un conseiller immobilier dédié. Estimation gratuite, maisons ${commune.prixMaisonMin.toLocaleString('fr-FR')} €/m² en médiane DVF.`}
