@@ -64,7 +64,7 @@ export const PolitiqueConfidentialite: React.FC = () => (
               <li>Droit à la portabilité de vos données</li>
             </ul>
             <p className="text-base mt-4">Pour exercer ces droits, contactez : <a href="mailto:mickainvest@gmail.com" className="text-primary hover:underline">mickainvest@gmail.com</a></p>
-            <p className="text-base mt-2">Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">CNIL</a>.</p>
+            <p className="text-base mt-2">Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr/fr" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">CNIL</a>.</p>
           </section>
 
           <section>
