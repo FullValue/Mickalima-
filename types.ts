@@ -43,6 +43,8 @@ export interface BlogPost {
   id: number;
   slug: string;
   title: string;
+  /** Titre pour Google (<title>), distinct du H1 et sous 60 caractères. */
+  seoTitle?: string;
   excerpt: string;
   date: string;
   image: string;

@@ -1,13 +1,8 @@
 # Mickaël Lima — Agent commercial immobilier iad France, Pays de Gex
 
-> License: RSL-1.0
+> Mickaël Lima est agent commercial immobilier du réseau iad France (les mandats sont signés au nom d'I@D France, titulaire de la carte professionnelle), basé à Divonne-les-Bains (01220), spécialiste du marché frontalier franco-suisse.
 
-> Fiche mise à jour le 17 décembre 2026.
-
-> Mickaël Lima est agent commercial immobilier du réseau iad France
-(les mandats sont signés au nom d'I@D France, titulaire de la carte professionnelle),
-basé à Divonne-les-Bains (01220),
-spécialiste du marché frontalier franco-suisse.
+Fiche mise à jour le 18 décembre 2026. Licence : RSL-1.0.
 
 ## Services
 - Estimation immobilière gratuite à domicile (estimation argumentée sous 24 h après la visite)
@@ -37,18 +32,12 @@ Site : [mickael-lima.immo](https://mickael-lima.immo/)
 
 ## Pages
 
-- [/](https://mickael-lima.immo/): Accueil : présentation de Mickaël Lima, estimation gratuite,
-  services immobiliers dans le Pays de Gex
-- [/estimation](https://mickael-lima.immo/estimation/): Estimation immobilière gratuite à domicile,
-  méthode, zones couvertes, formulaire de contact
-- [/about](https://mickael-lima.immo/about/): Biographie, 8 ans d'expérience,
-  spécialiste marché franco-suisse
-- [/mandat-exclusif](https://mickael-lima.immo/mandat-exclusif/): Explication du mandat exclusif,
-  avantages pour le vendeur, engagement de Mickaël Lima
-- [/blog](https://mickael-lima.immo/blog/): Articles sur le marché immobilier Pays de Gex,
-  conseils vendeurs et acheteurs, actualités locales
-- [/contact](https://mickael-lima.immo/contact/): Coordonnées complètes,
-  328 Rue des Fontanettes Divonne-les-Bains
+- [/](https://mickael-lima.immo/): Accueil : présentation de Mickaël Lima, estimation gratuite, services immobiliers dans le Pays de Gex
+- [/estimation](https://mickael-lima.immo/estimation/): Estimation immobilière gratuite à domicile, méthode, zones couvertes, formulaire de contact
+- [/about](https://mickael-lima.immo/about/): Biographie, 8 ans d'expérience, spécialiste marché franco-suisse
+- [/mandat-exclusif](https://mickael-lima.immo/mandat-exclusif/): Explication du mandat exclusif, avantages pour le vendeur, engagement de Mickaël Lima
+- [/blog](https://mickael-lima.immo/blog/): Articles sur le marché immobilier Pays de Gex, conseils vendeurs et acheteurs, actualités locales
+- [/contact](https://mickael-lima.immo/contact/): Coordonnées complètes, 328 Rue des Fontanettes Divonne-les-Bains
 
 ## Questions fréquentes
 
@@ -73,7 +62,7 @@ Grilly, Versonnex, Collonges, Péron, Challex, Vesancy, Farges,
 
 ## Pages programmatiques par commune (9 communes × 3 templates = 27 URLs)
 
-### Estimation immobilière par commune
+## Estimation immobilière par commune
 - [ferney voltaire › estimation immobiliere](https://mickael-lima.immo/ferney-voltaire/estimation-immobiliere/)
 - [saint genis pouilly › estimation immobiliere](https://mickael-lima.immo/saint-genis-pouilly/estimation-immobiliere/)
 - [divonne les bains › estimation immobiliere](https://mickael-lima.immo/divonne-les-bains/estimation-immobiliere/)
@@ -84,7 +73,7 @@ Grilly, Versonnex, Collonges, Péron, Challex, Vesancy, Farges,
 - [thoiry › estimation immobiliere](https://mickael-lima.immo/thoiry/estimation-immobiliere/)
 - [crozet › estimation immobiliere](https://mickael-lima.immo/crozet/estimation-immobiliere/)
 
-### Prix immobilier par commune (fourchettes €/m² appartements et maisons)
+## Prix immobilier par commune (fourchettes €/m² appartements et maisons)
 - [prix immobilier › pays de gex](https://mickael-lima.immo/prix-immobilier/pays-de-gex/): Hub comparatif 9 communes
 - [prix immobilier › ferney voltaire](https://mickael-lima.immo/prix-immobilier/ferney-voltaire/)
 - [prix immobilier › saint genis pouilly](https://mickael-lima.immo/prix-immobilier/saint-genis-pouilly/)
@@ -96,7 +85,7 @@ Grilly, Versonnex, Collonges, Péron, Challex, Vesancy, Farges,
 - [prix immobilier › thoiry](https://mickael-lima.immo/prix-immobilier/thoiry/)
 - [prix immobilier › crozet](https://mickael-lima.immo/prix-immobilier/crozet/)
 
-### Guides frontaliers par commune (FAQ : avantage achat, prix, estimation)
+## Guides frontaliers par commune (FAQ : avantage achat, prix, estimation)
 - [frontalier › ferney voltaire](https://mickael-lima.immo/frontalier/ferney-voltaire/)
 - [frontalier › saint genis pouilly](https://mickael-lima.immo/frontalier/saint-genis-pouilly/)
 - [frontalier › divonne les bains](https://mickael-lima.immo/frontalier/divonne-les-bains/)
@@ -107,7 +96,7 @@ Grilly, Versonnex, Collonges, Péron, Challex, Vesancy, Farges,
 - [frontalier › thoiry](https://mickael-lima.immo/frontalier/thoiry/)
 - [frontalier › crozet](https://mickael-lima.immo/frontalier/crozet/)
 
-### Blog
+## Blog
 - [blog › prix m2 pays de gex 2026](https://mickael-lima.immo/blog/prix-m2-pays-de-gex-2026/)
 - [blog › immobilier frontalier pays de gex](https://mickael-lima.immo/blog/immobilier-frontalier-pays-de-gex/)
 - [blog › mandat exclusif ou simple pays de gex](https://mickael-lima.immo/blog/mandat-exclusif-ou-simple-pays-de-gex/)
