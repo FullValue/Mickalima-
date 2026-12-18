@@ -133,8 +133,8 @@ const HOMEPAGE_SCHEMA = [
 const HomePage: React.FC = () => (
   <>
     <SEO
-      title="Immobilier Pays de Gex : estimation et vente | Mickaël Lima"
-      description="Mickaël Lima, agent commercial immobilier iad France dans le Pays de Gex : estimation gratuite, vente de maisons et appartements, un seul interlocuteur."
+      title="Immobilier Divonne-les-Bains et Pays de Gex | Mickaël Lima"
+      description="Agent commercial immobilier iad France à Divonne-les-Bains : estimation gratuite et vente de maisons et appartements dans le Pays de Gex. 33 avis Google, 5/5."
       canonical="/"
       schema={HOMEPAGE_SCHEMA}
     />
