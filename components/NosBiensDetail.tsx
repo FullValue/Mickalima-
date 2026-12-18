@@ -417,6 +417,11 @@ export const NosBiensDetail: React.FC = () => {
               <h1 style={{ fontFamily: T.heading, fontWeight: 400, fontSize: 'clamp(32px, 3vw, 44px)', lineHeight: '1.12em', color: T.dark }}>
                 {property.typeLabel}: {property.city}
               </h1>
+              {property.status === 'Vendu' && (
+                <p style={{ fontSize: 15, lineHeight: '1.6em', color: T.muted, margin: '12px 0 0' }}>
+                  Vendu par Mickaël Lima, avant de rejoindre iad France.
+                </p>
+              )}
               {property.status !== 'Vendu' && (
                 <p style={{ fontFamily: T.heading, fontWeight: 400, fontSize: 'clamp(28px, 2.6vw, 38px)', margin: '10px 0 0' }}>
                   {formatPrice(property.price)}

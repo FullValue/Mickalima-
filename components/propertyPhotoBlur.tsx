@@ -8,9 +8,9 @@ export const COVER_SIZES = '(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 1
 
 type LogoArea = { x: number; y: number; width: number; height: number };
 
-// Plus aucune photo de bien publiée (02/12/2026) : listes vidées.
-const LEFT_CORNER_LOGOS = new Set<string>();
-const LOWER_CENTER_LOGOS = new Set<string>();
+// Biens publiés (18/12/2026) : les 4 biens vendus. Logo de l'agence flouté sur leurs photos.
+const LEFT_CORNER_LOGOS = new Set(['VA2424', 'VM760', 'VM902']);
+const LOWER_CENTER_LOGOS = new Set(['VM920']);
 const SQUARE_PHOTOS = new Set<string>();
 
 const logoArea = (src: string): LogoArea | null => {

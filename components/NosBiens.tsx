@@ -12,7 +12,7 @@ import { PropertyLogoBlur } from './propertyPhotoBlur';
  * Données réelles : portefeuille de Mickaël (biensData.ts).
  */
 
-const HERO_IMAGE = '/images/placeholder-mickael-lima.webp';
+const HERO_IMAGE = BIENS[0]?.photos[0] ?? '/images/placeholder-mickael-lima.webp';
 
 const TYPES = ['Maison', 'Appartement', 'Terrain'];
 const CITIES = Array.from(new Set(BIENS.map((b) => b.city))).sort((a, b) => a.localeCompare(b, 'fr'));
@@ -169,8 +169,9 @@ export const NosBiens: React.FC = () => {
               Notre sélection de biens
             </h1>
             <p style={{ fontSize: 18, lineHeight: '1.6em', color: 'rgba(255,255,255,0.92)', maxWidth: 480 }}>
-              Maisons, appartements et terrains dans le Pays de Gex et le bassin genevois,
-              accompagnés par Mickaël Lima, agent commercial immobilier iad France.
+              {HAS_EN_VENTE
+                ? 'Maisons, appartements et terrains dans le Pays de Gex et le bassin genevois, accompagnés par Mickaël Lima, agent commercial immobilier iad France.'
+                : 'Maisons et appartements vendus dans le Pays de Gex par Mickaël Lima, avant de rejoindre iad France.'}
             </p>
           </div>
         </section>
@@ -297,6 +298,9 @@ export const NosBiens: React.FC = () => {
               </h2>
               <span aria-hidden="true" style={{ flex: 1, height: 1, background: '#e0e0e0' }} />
             </div>
+            <p style={{ fontSize: 15, lineHeight: '1.6em', color: T.muted, maxWidth: 640, margin: '-18px 0 32px' }}>
+              Ventes réalisées par Mickaël Lima avant de rejoindre iad France.
+            </p>
             <div className="nb-grid-vendus" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
               {vendus.map((p) => (
                 <ListingCard key={p.ref} property={p} fluid />
