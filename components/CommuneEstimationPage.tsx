@@ -166,6 +166,22 @@ export const CommuneEstimationPage: React.FC = () => {
                 Agent commercial immobilier du réseau iad France, je vous accompagne pour vendre votre maison ou votre appartement à {commune.name}, avec un suivi direct du premier rendez-vous à la signature.
               </p>
               )}
+              {!ACTIVITE_SUSPENDUE && (
+                <div className="mb-6 flex flex-wrap gap-3 lg:hidden">
+                  <a
+                    href="#estimation-commune"
+                    className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#011d41]"
+                  >
+                    Estimation gratuite
+                  </a>
+                  <a
+                    href="tel:+33769313502"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white"
+                  >
+                    <Phone size={16} aria-hidden="true" /> Appeler
+                  </a>
+                </div>
+              )}
               <p className="text-white/70 text-lg font-light max-w-xl leading-relaxed">
                 {commune.descriptionMarche}
               </p>
